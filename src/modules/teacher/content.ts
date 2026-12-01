@@ -3,7 +3,7 @@
  * Edit the YAML file, not this one. This file only checks its shape.
  */
 import raw from '../../../content/teacher.yaml';
-import { copy, readContent, z } from '../../core/content-file';
+import { copy, pageFields, readContent, z } from '../../core/content-file';
 import type { TextValue, TileIcon } from '../../core/types';
 
 const icon = z.enum(['apps', 'wave', 'fader', 'keys', 'mark', 'id', 'ping']);
@@ -13,14 +13,7 @@ const optional = z
   .transform((value) => value?.trim() || undefined);
 
 const schema = z.object({
-  title: z.string(),
-  nav_label: z.string(),
-  mark: z.string(),
-  kana: z.string(),
-  description: z.string(),
-  lede: z.string(),
-  home_blurb: z.string(),
-  home_tile: z.object({ subtitle: z.string(), status: z.string() }),
+  ...pageFields,
   approach: copy('teaching approach, 2–3 sentences'),
   classes: z
     .array(
