@@ -10,15 +10,16 @@ Kevin edits the site's words himself. All copy is in plain YAML files in `conten
 ## How a page file works
 
 - `content/<page>.yaml` starts with a header comment: what the page is, its URL, and how to edit (empty value = placeholder, quote text with `:` or `#`, `{name}` / `{artist}`).
-- Top fields come from `pageFields` in `src/core/content-file.ts`: `title`, `nav_label`, `mark`, `kana`, `description`, `lede`, `home_blurb`, `home_tile.subtitle`, `home_tile.status`.
+- Top fields come from `pageFields` in `src/core/content-file.ts`: `title`, `nav_label`, `mark`, `kana`, `description`, `lede`, `home_blurb`, `home_tile.subtitle`, `home_tile.status` (empty status = placeholder).
 - Pages on the shared section layout have `blocks:`. The block type comes from the keys:
   - `heading` + `text` → paragraph
   - `heading` + `fields` → `Label: value` lines, in written order
   - `heading` + `cards` → list of `{ title, fields }`
   - `note` → short aside
+  - `heading` + `pages: identity` (or `utility`) → links to the other pages
 - Pages with their own view (Software, Teacher) have their own fields, described in the file's comments.
 - An empty value shows as `[placeholder: …]`. For a field, the placeholder is its label. A longer hint goes in a `#` note beside the field, not in the placeholder.
-- `{name}` and `{artist}` are filled from `src/content/identity.ts`. Never write a personal or artist name directly in code.
+- `{name}`, `{artist}`, `{artist_mark}`, `{chinese_name}`, `{main_bio}`, and `{artist_bio}` are filled from `src/content/`. Use them instead of writing a name or bio in a page file or in code.
 - Layout values (grid position, tile size, icon set, HUD codes like `MOD-01`, `signal`) stay in `module.ts` / `content.ts`. Only words go in YAML.
 
 ## Code side
