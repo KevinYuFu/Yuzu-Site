@@ -31,6 +31,10 @@ export const copy = (hint: string) =>
 const tokens: Record<string, string> = {
   '{name}': identity.personalName,
   '{artist}': identity.artistName,
+  '{artist_mark}': identity.artistMark,
+  '{chinese_name}': identity.chineseName.text,
+  '{main_bio}': identity.mainBio,
+  '{artist_bio}': identity.artistBio,
 };
 
 function fillTokens(value: unknown): unknown {
@@ -45,7 +49,7 @@ function fillTokens(value: unknown): unknown {
 }
 
 /**
- * Check `data` against `schema`, after filling {name} and {artist}.
+ * Check `data` against `schema`, after filling the {tokens} above.
  * Throws a readable error that names the file.
  */
 export function readContent<T extends z.ZodType>(file: string, schema: T, data: unknown): z.output<T> {
@@ -65,7 +69,7 @@ export const pageFields = {
   description: z.string(),
   lede: z.string(),
   home_blurb: z.string(),
-  home_tile: z.object({ subtitle: z.string(), status: z.string() }),
+  home_tile: z.object({ subtitle: z.string(), status: copy('status') }),
 };
 
 /**
@@ -81,7 +85,8 @@ const fields = z
 /**
  * Page blocks for the shared section layout. The block type comes from
  * the keys written: `text` is a paragraph, `fields` a list of label/value
- * lines, `cards` a stack of cards, and `note` a short aside.
+ * lines, `cards` a stack of cards, `note` a short aside, and `pages`
+ * a list of links to the other pages of that kind (identity or utility).
  */
 const block = z.union([
   z
@@ -103,8 +108,11 @@ const block = z.union([
       }),
     ),
   z.strictObject({ note: z.string() }).transform((b): Block => ({ kind: 'note', body: { text: b.note } })),
+  z
+    .strictObject({ heading: z.string(), pages: z.enum(['identity', 'utility']) })
+    .transform((b): Block => ({ kind: 'registry', heading: b.heading, lanes: [b.pages] })),
 ], {
-  error: 'each block needs "heading" plus one of "text", "fields" or "cards", or only "note". Check the spelling.',
+  error: 'each block needs "heading" plus one of "text", "fields", "cards" or "pages", or only "note". Check the spelling.',
 });
 
 export const blocks = z.array(block);

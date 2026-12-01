@@ -68,7 +68,7 @@ export function defineSection(input: SectionInput): SectionModule {
   if (tile.col + tile.colSpan - 1 > HOME_GRID.columns || tile.row + tile.rowSpan - 1 > HOME_GRID.rows) {
     throw new Error(`Section "${section.id}" tile sits outside the ${HOME_GRID.columns}×${HOME_GRID.rows} home grid`);
   }
-  if (!tile.code || !tile.subtitle || !tile.status || !tile.watermark) {
+  if (!tile.code || !tile.subtitle || !tile.status.text || !tile.watermark) {
     throw new Error(`Section "${section.id}" tile is missing code, subtitle, status, or watermark`);
   }
   return section;
