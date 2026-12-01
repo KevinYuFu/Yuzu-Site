@@ -54,12 +54,12 @@ Old links: `/music` goes to `/teacher`. `/producer` and `/artist` go to `/yuzu`.
 
 ## Edit text
 
-- Teacher: `content/teacher.yaml`. Software: `content/software.yaml`. Notes at the top of each file explain how to edit it.
+- Software, Mixing, Teacher, Rivals: `content/<page>.yaml`. Notes at the top of each file explain how to edit it.
 - Other pages: that section's `content.ts`.
 - A name or a shared bio: `src/content/identity.ts` or `src/content/bio.ts`.
 - The home portrait: `src/content/profile.ts`.
 
-In a YAML file, an empty value shows as a `[placeholder]`. If a field is misspelled or missing, `npm run build` stops and names the file and the field.
+In a YAML file, an empty value shows as a `[placeholder]`. `{name}` and `{artist}` are filled from `src/content/identity.ts`. If a field is misspelled or missing, `npm run build` stops and names the file and the field.
 
 `text()` is real copy. `gap()` is a placeholder. Placeholders show as `[placeholder: …]`.
 

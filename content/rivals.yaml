@@ -1,0 +1,61 @@
+# ──────────────────────────────────────────────────────────────
+#  RIVALS PAGE  →  /rivals
+#
+#  Edit the words after each colon. Lines starting with # are notes;
+#  they never show on the site.
+#
+#  Leave a value empty and the site shows a [placeholder] there.
+#  Text with a colon or a # in it goes in "double quotes".
+#  {name} is replaced by your name, {artist} by your artist name.
+# ──────────────────────────────────────────────────────────────
+
+# Page heading and browser tab
+title: Rivals
+nav_label: Rivals             # name in the site menu
+mark: RIVALS                  # the big glitch word
+kana: ライバルズ               # Japanese accent next to the heading
+description: "Rivals, an event run by {name}."   # search engines / link previews
+lede: "An event run by {name}. What it is, when it happens, and how to join are not filled in yet."
+home_blurb: Event
+
+# The Rivals tile on the home page
+home_tile:
+  subtitle: Event
+  status: "Run by {name}"
+
+# ── Page blocks, top to bottom ────────────────────────────────
+#  Each block starts with "- ". What you write sets its look:
+#    heading + text     a paragraph
+#    heading + fields   label: value lines
+#    heading + cards    a stack of cards, each with a title and fields
+#    note               a short aside
+# ──────────────────────────────────────────────────────────────
+blocks:
+  - heading: What it is
+    text:                     # elevator pitch, 2–3 sentences
+
+  - heading: Why it exists
+    text:                     # the story
+
+  - heading: Format
+    text:                     # what happens at the event
+
+  - heading: When and where
+    fields:
+      Frequency:              # one-off or recurring
+      Next date:
+      Location:               # venue
+
+  - heading: Get involved
+    fields:
+      Attend:                 # how to attend
+      Compete:                # how to participate
+      Sponsor:                # sponsor or partner
+      Tickets:                # tickets or signup link
+
+  - heading: Links
+    fields:
+      Instagram:              # Instagram URL
+      Other:                  # other link
+
+  - note: No lineup, venue, date, or ticket price is shown until it is supplied.
