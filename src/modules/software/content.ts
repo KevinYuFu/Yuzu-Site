@@ -2,10 +2,9 @@
  * Words for the Software page.
  * The personal name comes from src/content/identity.ts.
  *
- * `content` fills defineSection (titles, tile lines, block text).
+ * `content` fills defineSection (titles, tile lines).
  * `resume` is the resume the page prints.
  */
-import { gap, text } from '../../core/copy';
 import { identity } from '../../content/identity';
 
 const [nameAccent, ...nameRest] = identity.personalName.split(' ');
@@ -25,63 +24,6 @@ export const content = {
     status: 'Tangerine · tab manager',
   },
 
-  blocks: {
-    onRecord: {
-      heading: 'On record',
-      body: text('Apps are named after fruits. Tangerine is a tab manager.'),
-    },
-    selectedWork: {
-      heading: 'Selected work',
-      items: [
-        {
-          title: text('Tangerine'),
-          rows: [
-            { label: 'What it is', value: text('Tab manager') },
-            { label: 'Role', value: gap('your role') },
-            { label: 'Tech', value: gap('tech used') },
-            { label: 'Link', value: gap('live / GitHub') },
-            { label: 'Why it is here', value: gap('why it is worth showing') },
-          ],
-        },
-        {
-          title: gap('project name'),
-          rows: [
-            { label: 'What it is', value: gap('what it is') },
-            { label: 'Role', value: gap('your role') },
-            { label: 'Tech', value: gap('tech used') },
-            { label: 'Link', value: gap('live / GitHub') },
-          ],
-        },
-      ],
-    },
-    skills: {
-      heading: 'Skills',
-      items: [
-        { label: 'Languages', value: gap('languages') },
-        { label: 'Frameworks', value: gap('frameworks') },
-        { label: 'Tools / infra', value: gap('tools and infra') },
-      ],
-    },
-    experience: {
-      heading: 'Experience',
-      items: [
-        { label: 'Roles', value: gap('roles, companies, dates') },
-        { label: 'Resume', value: gap('PDF or "on request"') },
-      ],
-    },
-    availability: {
-      heading: 'Availability',
-      items: [{ label: 'Status', value: gap('open to roles, contract, or not looking') }],
-    },
-    links: {
-      heading: 'Links',
-      items: [
-        { label: 'GitHub', value: gap('GitHub URL') },
-        { label: 'LinkedIn', value: gap('LinkedIn URL') },
-        { label: 'Resume', value: gap('resume PDF') },
-      ],
-    },
-  },
 };
 
 /**
