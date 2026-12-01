@@ -23,7 +23,7 @@ const { section, prev, next } = Astro.props as SectionViewProps;
     </div>
     <div class="tl-intro">
       <p class="tl-kicker"><span lang="ja">おしえかた</span> / Approach</p>
-      <p class="tl-approach">{teacher.approach}</p>
+      <p class="tl-approach"><TextBit value={teacher.approach} /></p>
     </div>
   </header>
 
@@ -37,7 +37,7 @@ const { section, prev, next } = Astro.props as SectionViewProps;
             <span class="holo-copy">
               <span class="holo-title" role="heading" aria-level="3">{t.title}</span>
               {t.fact && <span class="holo-sub tl-fact">{t.fact}</span>}
-              <span class="holo-sub"><TextBit value={{ text: t.blurb, placeholder: true }} /></span>
+              <span class="holo-sub"><TextBit value={t.blurb} /></span>
             </span>
             <span class="holo-foot tl-foot">
               <span class="tl-view" aria-hidden="true">VIEW → <span lang="ja">詳細</span></span>

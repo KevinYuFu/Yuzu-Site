@@ -54,6 +54,14 @@ Old links: `/music` goes to `/teacher`. `/producer` and `/artist` go to `/yuzu`.
 
 ## Edit text
 
+Editable words are moving into plain YAML files in `content/` at the top of the project, one per page. Each file has notes at the top that explain how to edit it. Done so far:
+
+- Teacher: `content/teacher.yaml`
+
+Leave a value empty to show a `[placeholder]`. If a file has a typo or a missing field, `npm run build` stops and names the file and the field.
+
+Pages not moved yet:
+
 - One page: edit that section's `content.ts`.
 - A name or a shared bio: edit `src/content/identity.ts` or `src/content/bio.ts`.
 - The home portrait: edit `src/content/profile.ts`.

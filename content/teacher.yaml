@@ -1,0 +1,72 @@
+# ──────────────────────────────────────────────────────────────
+#  TEACHER PAGE  →  /teacher  (and one page per class: /teacher/<id>)
+#
+#  Edit the words after each colon. Lines starting with # are notes;
+#  they never show on the site.
+#
+#  Leave a value empty and the site shows a [placeholder] there.
+#  Long text: put "|" after the colon, then indent the lines below it.
+# ──────────────────────────────────────────────────────────────
+
+# Page heading and browser tab
+title: Teacher
+nav_label: Teacher            # name in the site menu
+mark: TEACHER                 # the big glitch word at the top
+kana: ティーチャー             # Japanese accent next to the heading
+description: "Teaching: JSTDRMN Academy DJ Bootcamp and piano lessons."   # search engines / link previews
+lede: JSTDRMN Academy DJ Bootcamp. Piano lessons.
+home_blurb: DJ Bootcamp · piano
+
+# The Teacher tile on the home page
+home_tile:
+  subtitle: DJ Bootcamp · piano
+  status: JSTDRMN Academy
+
+# The "Approach" paragraph at the top of /teacher
+approach: |
+  I teach the way I learn best: through excitement and muscle memory. I break the "vibes" of a craft into clear rules, show them in action, then give you fun practice until you stop thinking and just do it. Mistakes are welcome, and I cheer for them. My favourite is one-on-one: I find exactly what you're missing, and use analogies from your own world to get you to the next level.
+
+# ── Classes ───────────────────────────────────────────────────
+#  One block per class, in the order they appear.
+#  To add a class, copy a block (from "- id:" down) and change it.
+#
+#  id     the web address: /teacher/<id>. Lowercase, dashes, no spaces.
+#  icon   one of: apps, wave, fader, keys, mark, id, ping
+#  fact   optional short known fact shown under the title
+#  blurb  one line on the tile
+# ──────────────────────────────────────────────────────────────
+classes:
+  - id: music-production
+    title: Music Production
+    kana: おんがくせいさく
+    icon: wave
+    fact:
+    blurb:
+
+  - id: djing
+    title: DJing
+    kana: ディージェイ
+    icon: fader
+    fact: JSTDRMN Academy DJ Bootcamp
+    blurb:
+
+  - id: piano
+    title: Piano
+    kana: ピアノ
+    icon: keys
+    fact: Piano lessons
+    blurb:
+
+  - id: driving
+    title: Driving Instructor
+    kana: うんてん
+    icon: ping
+    fact:
+    blurb:
+
+  - id: coding
+    title: General / Coding Instructor
+    kana: コーディング
+    icon: apps
+    fact:
+    blurb:
