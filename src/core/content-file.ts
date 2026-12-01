@@ -31,7 +31,10 @@ export const copy = (hint: string) =>
 const tokens: Record<string, string> = {
   '{name}': identity.personalName,
   '{artist}': identity.artistName,
+  '{artist_mark}': identity.artistMark,
+  '{chinese_name}': identity.chineseName.text,
   '{main_bio}': identity.mainBio,
+  '{artist_bio}': identity.artistBio,
 };
 
 function fillTokens(value: unknown): unknown {
