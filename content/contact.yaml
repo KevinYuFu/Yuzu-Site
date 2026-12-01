@@ -1,0 +1,51 @@
+# ──────────────────────────────────────────────────────────────
+#  CONTACT PAGE  →  /contact
+#
+#  Edit the words after each colon. Lines starting with # are notes;
+#  they never show on the site.
+#
+#  Leave a value empty and the site shows a [placeholder] there.
+#  Text with a colon or a # in it goes in "double quotes".
+#  {name} is replaced by your name, {artist} by your artist name.
+# ──────────────────────────────────────────────────────────────
+
+# Page heading and browser tab
+title: Contact
+nav_label: Contact            # name in the site menu
+mark: CONTACT                 # the big glitch word
+kana: コンタクト               # Japanese accent next to the heading
+description: "Contact {name} ({artist}). Public details are not filled in yet."   # search engines / link previews
+lede: Public contact details are not filled in yet.
+home_blurb: "Reach {name}"
+
+# The Contact tile on the home page
+home_tile:
+  subtitle: "Reach {name}"
+  status:                     # public contact
+
+# ── Page blocks, top to bottom ────────────────────────────────
+#  Each block starts with "- ". What you write sets its look:
+#    heading + text     a paragraph
+#    heading + fields   label: value lines
+#    heading + cards    a stack of cards, each with a title and fields
+#    note               a short aside
+# ──────────────────────────────────────────────────────────────
+blocks:
+  - heading: Primary
+    fields:
+      Email:                  # public email
+      Preferred method:       # email, DM, or form
+
+  - heading: Socials
+    fields:
+      Instagram:              # Instagram URL
+      LinkedIn:               # LinkedIn URL
+      GitHub:                 # GitHub URL
+      SoundCloud:             # SoundCloud or music URL
+      Other:
+
+  - note: No contact form is wired up. docs/content/contact.md still has that choice open, and this page does not submit anywhere.
+
+  - heading: Call to action
+    fields:
+      Wording:                # call-to-action wording

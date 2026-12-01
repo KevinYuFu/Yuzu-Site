@@ -54,7 +54,7 @@ Old links: `/music` goes to `/teacher`. `/producer` and `/artist` go to `/yuzu`.
 
 ## Edit text
 
-- Software, Mixing, Teacher, Rivals: `content/<page>.yaml`. Notes at the top of each file explain how to edit it.
+- Software, Mixing, Teacher, Rivals, Contact: `content/<page>.yaml`. Notes at the top of each file explain how to edit it.
 - Other pages: that section's `content.ts`.
 - A name or a shared bio: `src/content/identity.ts` or `src/content/bio.ts`.
 - The home portrait: `src/content/profile.ts`.
