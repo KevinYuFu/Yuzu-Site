@@ -1,5 +1,5 @@
 ---
-/* One class page. Facts come from content.ts. The rest are placeholders. */
+/* One class page. Words come from content/teacher.yaml. */
 import HubBackdrop from '../../components/hub-backdrop/HubBackdrop.astro';
 import GlitchTitle from '../../components/glitch-title/GlitchTitle.astro';
 import HeroMeta from '../../components/section/HeroMeta.astro';
@@ -30,9 +30,9 @@ const { tile } = Astro.props;
 
   <section class="tl-block tl-classes" aria-label="Class details">
     <dl class="tl-fields">
-      <div class="tl-field"><dt>What I teach</dt><dd><TextBit value={{ text: 'topics', placeholder: true }} /></dd></div>
-      <div class="tl-field"><dt>Who it's for</dt><dd><TextBit value={{ text: "who it's for / levels", placeholder: true }} /></dd></div>
-      <div class="tl-field"><dt>Format</dt><dd><TextBit value={{ text: 'in person or online', placeholder: true }} /></dd></div>
+      <div class="tl-field"><dt>What I teach</dt><dd><TextBit value={tile.what_i_teach} /></dd></div>
+      <div class="tl-field"><dt>Who it's for</dt><dd><TextBit value={tile.who_its_for} /></dd></div>
+      <div class="tl-field"><dt>Format</dt><dd><TextBit value={tile.format} /></dd></div>
     </dl>
   </section>
 

@@ -34,6 +34,11 @@ approach: |
 #  icon   one of: apps, wave, fader, keys, mark, id, ping
 #  fact   optional short known fact shown under the title
 #  blurb  one line on the tile
+#
+#  The class page (/teacher/<id>) shows:
+#  what_i_teach   topics covered
+#  who_its_for    who it suits, levels, ages
+#  format         in person, online, length, how often
 # ──────────────────────────────────────────────────────────────
 classes:
   - id: music-production
@@ -42,6 +47,9 @@ classes:
     icon: wave
     fact:
     blurb:
+    what_i_teach:
+    who_its_for:
+    format:
 
   - id: djing
     title: DJing
@@ -49,6 +57,9 @@ classes:
     icon: fader
     fact: JSTDRMN Academy DJ Bootcamp
     blurb:
+    what_i_teach:
+    who_its_for:
+    format:
 
   - id: piano
     title: Piano
@@ -56,6 +67,9 @@ classes:
     icon: keys
     fact: Piano lessons
     blurb:
+    what_i_teach:
+    who_its_for:
+    format:
 
   - id: driving
     title: Driving Instructor
@@ -63,6 +77,9 @@ classes:
     icon: ping
     fact:
     blurb:
+    what_i_teach:
+    who_its_for:
+    format:
 
   - id: coding
     title: General / Coding Instructor
@@ -70,3 +87,6 @@ classes:
     icon: apps
     fact:
     blurb:
+    what_i_teach:
+    who_its_for:
+    format:
