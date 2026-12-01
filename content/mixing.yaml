@@ -1,0 +1,56 @@
+# ──────────────────────────────────────────────────────────────
+#  MIXING & MASTERING PAGE  →  /mixing
+#
+#  Edit the words after each colon. Lines starting with # are notes;
+#  they never show on the site.
+#
+#  Leave a value empty and the site shows a [placeholder] there.
+#  Text with a colon or a # in it goes in "double quotes".
+#  {name} is replaced by your name, {artist} by your artist name.
+# ──────────────────────────────────────────────────────────────
+
+# Page heading and browser tab
+title: Mixing & Mastering
+nav_label: Mixing             # name in the site menu
+mark: MASTER                  # the big glitch word
+kana: マスタリング             # Japanese accent next to the heading
+description: "Mixing and mastering by {name}."   # search engines / link previews
+lede: Mixing and mastering. Services, credits, and rates are not filled in yet.
+home_blurb: Mixing & mastering
+
+# The Mixing tile on the home page
+home_tile:
+  subtitle: Mastering
+  status: Mixing & mastering
+
+# ── Page blocks, top to bottom ────────────────────────────────
+#  Each block starts with "- ". What you write sets its look:
+#    heading + text     a paragraph
+#    heading + fields   label: value lines
+#    heading + cards    a stack of cards, each with a title and fields
+#    note               a short aside
+# ──────────────────────────────────────────────────────────────
+blocks:
+  - heading: Practice
+    text:                     # what the mixing and mastering work covers
+
+  - heading: Services
+    fields:
+      Offered:                # services
+      Turnaround:
+      Rates:                  # rates or "inquire"
+
+  - heading: Credits
+    cards:                    # one card per credit; copy from "- title:" down
+      - title:                # credit or project
+        fields:
+          Client:
+          Role:               # mix, master, or both
+          Link:
+
+  - heading: Book
+    fields:
+      How to start:           # how to start a project
+      Email:                  # public email
+
+  - note: No clients, credits, or prices are invented on this page.
