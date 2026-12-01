@@ -1,49 +1,71 @@
 /**
- * Words for the Teacher page.
- *
- * `content` fills defineSection (titles, tile lines).
- * `teacher` fills the landing page (approach, class tiles).
+ * Reads content/teacher.yaml, the Teacher page's words.
+ * Edit the YAML file, not this one. This file only checks its shape.
  */
-import type { TileIcon } from '../../core/types';
+import raw from '../../../content/teacher.yaml';
+import { copy, readContent, z } from '../../core/content-file';
+import type { TextValue, TileIcon } from '../../core/types';
 
+const icon = z.enum(['apps', 'wave', 'fader', 'keys', 'mark', 'id', 'ping']);
+const optional = z
+  .string()
+  .nullish()
+  .transform((value) => value?.trim() || undefined);
+
+const schema = z.object({
+  title: z.string(),
+  nav_label: z.string(),
+  mark: z.string(),
+  kana: z.string(),
+  description: z.string(),
+  lede: z.string(),
+  home_blurb: z.string(),
+  home_tile: z.object({ subtitle: z.string(), status: z.string() }),
+  approach: copy('teaching approach, 2–3 sentences'),
+  classes: z
+    .array(
+      z.object({
+        id: z.string().regex(/^[a-z0-9-]+$/, 'only a-z, 0-9 and dashes, no spaces'),
+        title: z.string(),
+        kana: z.string(),
+        icon,
+        fact: optional,
+        blurb: copy('one line about this class'),
+      }),
+    )
+    .min(1),
+});
+
+const data = readContent('content/teacher.yaml', schema, raw);
+
+/** Fills defineSection (titles, tile lines). */
 export const content = {
-  navLabel: 'Teacher',
-  title: 'Teacher',
-  mark: 'TEACHER',
-  kana: 'ティーチャー',
+  navLabel: data.nav_label,
+  title: data.title,
+  mark: data.mark,
+  kana: data.kana,
   signal: 'SIG.EDU // ACADEMY.SYS',
-  description: 'Teaching: JSTDRMN Academy DJ Bootcamp and piano lessons.',
-  lede: 'JSTDRMN Academy DJ Bootcamp. Piano lessons.',
-  homeBlurb: 'DJ Bootcamp · piano',
-
-  tile: {
-    subtitle: 'DJ Bootcamp · piano',
-    status: 'JSTDRMN Academy',
-  },
+  description: data.description,
+  lede: data.lede,
+  homeBlurb: data.home_blurb,
+  tile: data.home_tile,
 };
 
-/** One class tile. `id` is the URL, `code` and `icon` are the tile chrome. */
+/** One class tile. `id` is the URL; `code` is HUD chrome, numbered by position. */
 export interface TeachTile {
   id: string;
   code: string;
   title: string;
   kana: string;
-  /** Known fact for the tile, if any. */
   fact?: string;
-  /** One-line description still to be written. */
-  blurb: string;
+  blurb: TextValue;
   icon: TileIcon;
 }
 
-/** Landing page copy. Blurbs render as `[placeholder: …]`. */
+/** Landing page copy. */
 export const teacher = {
-  approach:
-    "I teach the way I learn best: through excitement and muscle memory. I break the \"vibes\" of a craft into clear rules, show them in action, then give you fun practice until you stop thinking and just do it. Mistakes are welcome, and I cheer for them. My favourite is one-on-one: I find exactly what you're missing, and use analogies from your own world to get you to the next level.",
-  tiles: [
-    { id: 'music-production', code: 'EDU-01', title: 'Music Production', kana: 'おんがくせいさく', blurb: 'music production lessons, one line', icon: 'wave' },
-    { id: 'djing', code: 'EDU-02', title: 'DJing', kana: 'ディージェイ', fact: 'JSTDRMN Academy DJ Bootcamp', blurb: 'DJ Bootcamp details, one line', icon: 'fader' },
-    { id: 'piano', code: 'EDU-03', title: 'Piano', kana: 'ピアノ', fact: 'Piano lessons', blurb: 'levels, ages or styles, one line', icon: 'keys' },
-    { id: 'driving', code: 'EDU-04', title: 'Driving Instructor', kana: 'うんてん', blurb: 'driving lessons, one line', icon: 'ping' },
-    { id: 'coding', code: 'EDU-05', title: 'General / Coding Instructor', kana: 'コーディング', blurb: 'coding or general tutoring, one line', icon: 'apps' },
-  ] satisfies TeachTile[],
+  approach: data.approach,
+  tiles: data.classes.map(
+    (item, i): TeachTile => ({ ...item, code: `EDU-${String(i + 1).padStart(2, '0')}` }),
+  ),
 };
