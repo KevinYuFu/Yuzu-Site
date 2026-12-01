@@ -19,9 +19,8 @@ export interface HomeTile {
   code: string;
   /** Line under the big title. */
   subtitle: string;
-  /** Bottom status line. Factual, or a placeholder when statusPlaceholder is set. */
-  status: string;
-  statusPlaceholder?: boolean;
+  /** Bottom status line. Empty in the page file: shown as a placeholder. */
+  status: TextValue;
   /** Giant faint mark inside the glass. */
   watermark: string;
   icon: TileIcon;

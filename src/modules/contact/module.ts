@@ -1,3 +1,4 @@
+import { gap } from '../../core/copy';
 import { defineSection } from '../../core/define';
 import { words } from './content';
 
@@ -24,8 +25,7 @@ export const section = defineSection({
     rowSpan: 3,
     code: 'MOD-07',
     subtitle: words.tile.subtitle,
-    status: words.tile.status,
-    statusPlaceholder: true,
+    status: gap(words.tile.status),
     watermark: '07',
     icon: 'ping',
   },

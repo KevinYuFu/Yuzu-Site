@@ -65,7 +65,7 @@ export const pageFields = {
   description: z.string(),
   lede: z.string(),
   home_blurb: z.string(),
-  home_tile: z.object({ subtitle: z.string(), status: z.string() }),
+  home_tile: z.object({ subtitle: z.string(), status: copy('status') }),
 };
 
 /**

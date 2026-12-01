@@ -1,6 +1,7 @@
 /**
  * Wiring for the artist page. The words are in ./content.
  */
+import { text } from '../../core/copy';
 import { defineSection } from '../../core/define';
 import { identity } from '../../content/identity';
 import { content } from './content';
@@ -30,7 +31,7 @@ export const section = defineSection({
     rowSpan: 3,
     code: 'MOD-02',
     subtitle: content.tile.subtitle,
-    status: content.tile.status,
+    status: text(content.tile.status),
     watermark: '02',
     icon: 'wave',
   },

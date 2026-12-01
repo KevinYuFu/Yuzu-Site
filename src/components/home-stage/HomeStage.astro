@@ -48,11 +48,7 @@ const { sections } = Astro.props;
               <span class="holo-sub">{section.tile.subtitle}</span>
             </span>
             <span class="holo-foot">
-              {section.tile.statusPlaceholder ? (
-                <TextBit value={{ text: section.tile.status, placeholder: true }} />
-              ) : (
-                <span>{section.tile.status}</span>
-              )}
+              <TextBit value={section.tile.status} />
             </span>
           </HoloTile>
         ))
