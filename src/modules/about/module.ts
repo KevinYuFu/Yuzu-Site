@@ -1,22 +1,21 @@
-import { text } from '../../core/copy';
 import { defineSection } from '../../core/define';
-import { words } from './content';
+import { content } from './content';
 
-/** About wiring: route, layout, and block kinds. Words live in content.ts. */
+/** About wiring: route, order, and home tile. Words are in content/about.yaml. */
 export const section = defineSection({
   id: 'about',
   slug: 'about',
   order: 6,
   lane: 'utility',
   index: '06',
-  navLabel: words.navLabel,
-  title: words.title,
-  mark: words.mark,
-  kana: words.kana,
-  signal: words.signal,
-  description: words.description,
-  lede: words.lede,
-  homeBlurb: words.homeBlurb,
+  navLabel: content.navLabel,
+  title: content.title,
+  mark: content.mark,
+  kana: content.kana,
+  signal: content.signal,
+  description: content.description,
+  lede: content.lede,
+  homeBlurb: content.homeBlurb,
   tile: {
     size: 'small',
     col: 9,
@@ -24,38 +23,12 @@ export const section = defineSection({
     colSpan: 2,
     rowSpan: 3,
     code: 'MOD-06',
-    subtitle: words.tile.subtitle,
-    status: text(words.tile.status),
+    subtitle: content.tile.subtitle,
+    status: content.tile.status,
     watermark: '06',
     icon: 'id',
   },
-  blocks: [
-    {
-      kind: 'fields',
-      heading: words.name.heading,
-      items: words.name.items,
-    },
-    {
-      kind: 'copy',
-      heading: words.who.heading,
-      body: words.who.body,
-    },
-    {
-      kind: 'copy',
-      heading: words.values.heading,
-      body: words.values.body,
-    },
-    {
-      kind: 'stack',
-      heading: words.funFacts.heading,
-      items: words.funFacts.items,
-    },
-    {
-      kind: 'registry',
-      heading: words.signals.heading,
-      lanes: ['identity'],
-    },
-  ],
+  blocks: content.blocks,
 });
 
 export { default as View } from '../../components/section/SectionView.astro';
