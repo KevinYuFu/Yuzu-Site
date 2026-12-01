@@ -23,9 +23,10 @@ Node is pinned in `.node-version` (24.18.0).
 
 ## Where things live
 
-- `src/core/` — composition root. `compose.ts` loads every section. `define.ts` checks that a section is complete. `copy.ts` has `text()` and `gap()`.
+- `src/core/` — composition root. `compose.ts` loads every section. `define.ts` checks that a section is complete. `content-file.ts` reads and checks the page files in `content/`.
+- `content/` — the words, one YAML file per page.
 - `src/modules/<section>/` — one folder per page.
-  - `content.ts` — the words
+  - `content.ts` — reads that page's YAML file
   - `module.ts` — the wiring (route, order, home tile)
   - `.astro` — the view, when that section has its own
 - `src/content/` — shared identity and bio. This is the single source for names and bios. `identity.ts` holds the names. `bio.ts` holds the bios. `profile.ts` is the home portrait.
@@ -45,7 +46,7 @@ Old links: `/music` goes to `/teacher`. `/producer` and `/artist` go to `/yuzu`.
 ## Add a section
 
 1. Add a folder: `src/modules/<id>/`.
-2. Put the words in `content.ts`.
+2. Put the words in `content/<id>.yaml`, and read it in `src/modules/<id>/content.ts` with `readContent`.
 3. In `module.ts`, export `section` from `defineSection()`. Point it at those words. Give it a unique `id`, `slug`, and `order`.
 4. Put the home tile on a free spot in the 12×8 grid. An overlap fails the build.
 5. Export `View` only when the section needs its own `.astro` file. Skip it to use the shared section view.
@@ -54,18 +55,15 @@ Old links: `/music` goes to `/teacher`. `/producer` and `/artist` go to `/yuzu`.
 
 ## Edit text
 
-- Software, Mixing, Teacher, Rivals, Contact, About: `content/<page>.yaml`. Notes at the top of each file explain how to edit it.
-- Other pages: that section's `content.ts`.
+- A page: `content/<page>.yaml`. Notes at the top of each file explain how to edit it.
 - A name or a shared bio: `src/content/identity.ts` or `src/content/bio.ts`.
 - The home portrait: `src/content/profile.ts`.
 
-In a YAML file, an empty value shows as a `[placeholder]`. `{name}`, `{artist}`, and `{main_bio}` are filled from `src/content/`. If a field is misspelled or missing, `npm run build` stops and names the file and the field.
+An empty value shows as `[placeholder: …]`. If a field is misspelled or missing, `npm run build` stops and names the file and the field.
 
-`text()` is real copy. `gap()` is a placeholder. Placeholders show as `[placeholder: …]`.
+Page files use `{name}`, `{artist}`, `{artist_mark}`, `{chinese_name}`, `{main_bio}`, and `{artist_bio}`. They are filled from `src/content/`, so names and bios are written once. The identity check fails the build if a name is written in another file under `src/`.
 
-Keep personal names in `src/content/identity.ts`. `bio.ts` may repeat a name, because that bio is fixed copy. The identity check fails the build if a name is written in another file.
-
-The site reads `content/`, each `content.ts`, and `src/content/`. Files in `docs/content/` are planning notes.
+Files in `docs/content/` are planning notes. The site does not read them.
 
 ## Rules worth knowing
 
@@ -73,4 +71,4 @@ Longer notes live in [CLAUDE.md](CLAUDE.md) and [docs/SITE-PLAN.md](docs/SITE-PL
 
 - Work on a branch and open a PR. Leave `main` for review and merge.
 - A CSS file is imported only from its own folder. The shared theme is the one exception, and only `Base.astro` imports it.
-- Leave a `gap()` until the real words are supplied. Bios, credits, clients, release names, and prices stay blank until they are given.
+- Leave a value empty until the real words are supplied. Bios, credits, clients, release names, and prices stay blank until they are given.

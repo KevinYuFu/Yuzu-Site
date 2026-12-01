@@ -19,7 +19,7 @@ Kevin edits the site's words himself. All copy is in plain YAML files in `conten
   - `heading` + `pages: identity` (or `utility`) → links to the other pages
 - Pages with their own view (Software, Teacher) have their own fields, described in the file's comments.
 - An empty value shows as `[placeholder: …]`. For a field, the placeholder is its label. A longer hint goes in a `#` note beside the field, not in the placeholder.
-- `{name}`, `{artist}`, and `{main_bio}` are filled from `src/content/`. Use them instead of writing a name or bio in a page file or in code.
+- `{name}`, `{artist}`, `{artist_mark}`, `{chinese_name}`, `{main_bio}`, and `{artist_bio}` are filled from `src/content/`. Use them instead of writing a name or bio in a page file or in code.
 - Layout values (grid position, tile size, icon set, HUD codes like `MOD-01`, `signal`) stay in `module.ts` / `content.ts`. Only words go in YAML.
 
 ## Code side
