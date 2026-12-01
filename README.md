@@ -54,23 +54,18 @@ Old links: `/music` goes to `/teacher`. `/producer` and `/artist` go to `/yuzu`.
 
 ## Edit text
 
-Editable words are moving into plain YAML files in `content/` at the top of the project, one per page. Each file has notes at the top that explain how to edit it. Done so far:
+- Teacher: `content/teacher.yaml`. Notes at the top of the file explain how to edit it.
+- Other pages: that section's `content.ts`.
+- A name or a shared bio: `src/content/identity.ts` or `src/content/bio.ts`.
+- The home portrait: `src/content/profile.ts`.
 
-- Teacher: `content/teacher.yaml`
-
-Leave a value empty to show a `[placeholder]`. If a file has a typo or a missing field, `npm run build` stops and names the file and the field.
-
-Pages not moved yet:
-
-- One page: edit that section's `content.ts`.
-- A name or a shared bio: edit `src/content/identity.ts` or `src/content/bio.ts`.
-- The home portrait: edit `src/content/profile.ts`.
+In a YAML file, an empty value shows as a `[placeholder]`. If a field is misspelled or missing, `npm run build` stops and names the file and the field.
 
 `text()` is real copy. `gap()` is a placeholder. Placeholders show as `[placeholder: …]`.
 
 Keep personal names in `src/content/identity.ts`. `bio.ts` may repeat a name, because that bio is fixed copy. The identity check fails the build if a name is written in another file.
 
-The site reads `content.ts` and `src/content/`. Files in `docs/content/` are planning notes.
+The site reads `content/`, each `content.ts`, and `src/content/`. Files in `docs/content/` are planning notes.
 
 ## Rules worth knowing
 

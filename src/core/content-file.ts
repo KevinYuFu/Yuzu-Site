@@ -3,7 +3,7 @@
  *
  * A module imports its YAML file, describes the expected shape with `z`,
  * and calls `readContent`. A typo or a missing field stops the build with
- * the file name and the field, instead of shipping a broken page.
+ * the file name and the field.
  */
 import { z } from 'astro/zod';
 import type { TextValue } from './types';
@@ -11,8 +11,8 @@ import type { TextValue } from './types';
 export { z };
 
 /**
- * A piece of copy that may still be blank.
- * Filled in: shown as written. Left empty: shown as `[placeholder: hint]`.
+ * A piece of copy.
+ * Written: shown as is. Empty: shown as `[placeholder: hint]`.
  */
 export const copy = (hint: string) =>
   z
