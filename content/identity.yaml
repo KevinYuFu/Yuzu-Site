@@ -1,0 +1,31 @@
+# ──────────────────────────────────────────────────────────────
+#  YOUR NAMES AND BIOS
+#
+#  Written once here, and used across the site. Page files use them
+#  through tokens:
+#    name          → {name}
+#    artist_name   → {artist}  (and {artist_mark}, the same in capitals)
+#    chinese_name  → {chinese_name}
+#    main_bio      → {main_bio}
+#    artist_bio    → {artist_bio}
+#
+#  The build stops if one of these names is written in a file under src/.
+# ──────────────────────────────────────────────────────────────
+
+name: Yu Fu
+artist_name: Yuzu
+chinese_name: 傅宇
+
+# Home page and About page.
+main_bio: >-
+  Hi! I'm Yuzu, a software engineer, musician, and educator.
+  I help people unlock their potential through better tools and teaching.
+  As an AuDHD individual, I explore ways to work smarter and learn faster.
+
+# The artist page. Copied word for word from the Yuzu EPK ("Yuzu Bio.docx").
+# One sentence per line; the lines join into one paragraph.
+artist_bio: >-
+  Yuzu (Toronto) makes high-energy game-inspired electronic music, and blends the genres of heavy bass music.
+  He has discovered that music provides the stimulus that unlocks his focus and energy (especially for those with ADHD).
+  Yuzu aims to create that same activating energy for others, helping them switch on, take action, and level up in the game of real life.
+  Alongside his artist work, he is also an educator working with JSTDRMN, contributing to the next generation of producers.
