@@ -31,6 +31,9 @@ const schema = z.object({
         icon,
         fact: optional,
         blurb: copy('one line about this class'),
+        what_i_teach: copy('topics'),
+        who_its_for: copy("who it's for / levels"),
+        format: copy('in person or online'),
       }),
     )
     .min(1),
@@ -60,6 +63,10 @@ export interface TeachTile {
   fact?: string;
   blurb: TextValue;
   icon: TileIcon;
+  /** Class page fields. */
+  what_i_teach: TextValue;
+  who_its_for: TextValue;
+  format: TextValue;
 }
 
 /** Landing page copy. */
