@@ -1,60 +1,22 @@
 /**
- * Words for the Mixing page.
- * The byline uses the personal name from src/content/identity.ts.
+ * Reads content/mixing.yaml, the Mixing page's words.
+ * Edit the YAML file, not this one. This file only checks its shape.
  */
-import { gap, text } from '../../core/copy';
-import { identity } from '../../content/identity';
+import raw from '../../../content/mixing.yaml';
+import { blocks, pageFields, readContent, z } from '../../core/content-file';
 
+const data = readContent('content/mixing.yaml', z.object({ ...pageFields, blocks }), raw);
+
+/** Fills defineSection (titles, tile lines, blocks). */
 export const content = {
-  navLabel: 'Mixing',
-  title: 'Mixing & Mastering',
-  mark: 'MASTER',
-  kana: 'マスタリング',
+  navLabel: data.nav_label,
+  title: data.title,
+  mark: data.mark,
+  kana: data.kana,
   signal: 'SIG.MIX // MASTER.SYS',
-  description: `Mixing and mastering by ${identity.personalName}.`,
-  lede: 'Mixing and mastering. Services, credits, and rates are not filled in yet.',
-  homeBlurb: 'Mixing & mastering',
-
-  tile: {
-    subtitle: 'Mastering',
-    status: 'Mixing & mastering',
-  },
-
-  blocks: {
-    practice: {
-      heading: 'Practice',
-      body: gap('what the mixing and mastering work covers'),
-    },
-    services: {
-      heading: 'Services',
-      items: [
-        { label: 'Offered', value: gap('services') },
-        { label: 'Turnaround', value: gap('turnaround') },
-        { label: 'Rates', value: gap('rates or "inquire"') },
-      ],
-    },
-    credits: {
-      heading: 'Credits',
-      items: [
-        {
-          title: gap('credit or project'),
-          rows: [
-            { label: 'Client', value: gap('client') },
-            { label: 'Role', value: gap('mix, master, or both') },
-            { label: 'Link', value: gap('link') },
-          ],
-        },
-      ],
-    },
-    book: {
-      heading: 'Book',
-      items: [
-        { label: 'How to start', value: gap('how to start a project') },
-        { label: 'Email', value: gap('public email') },
-      ],
-    },
-    note: {
-      body: text('No clients, credits, or prices are invented on this page.'),
-    },
-  },
+  description: data.description,
+  lede: data.lede,
+  homeBlurb: data.home_blurb,
+  tile: data.home_tile,
+  blocks: data.blocks,
 };

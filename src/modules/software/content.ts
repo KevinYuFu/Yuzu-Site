@@ -8,7 +8,7 @@
  */
 import raw from '../../../content/software.yaml';
 import { identity } from '../../content/identity';
-import { readContent, z } from '../../core/content-file';
+import { pageFields, readContent, z } from '../../core/content-file';
 
 const optional = z
   .string()
@@ -17,14 +17,7 @@ const optional = z
 const lines = z.array(z.string()).min(1);
 
 const schema = z.object({
-  title: z.string(),
-  nav_label: z.string(),
-  mark: z.string(),
-  kana: z.string(),
-  description: z.string(),
-  lede: z.string(),
-  home_blurb: z.string(),
-  home_tile: z.object({ subtitle: z.string(), status: z.string() }),
+  ...pageFields,
   resume_title: z.string(),
   pdf: optional,
   links: z.array(z.object({ label: z.string(), text: z.string(), link: optional })),
@@ -53,7 +46,7 @@ export const content = {
   mark: data.mark,
   kana: data.kana,
   signal: 'SIG.APP // FRUIT.SYS',
-  description: data.description.replaceAll('{name}', identity.personalName),
+  description: data.description,
   lede: data.lede,
   homeBlurb: data.home_blurb,
   tile: data.home_tile,

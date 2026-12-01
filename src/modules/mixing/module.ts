@@ -4,8 +4,6 @@
 import { defineSection } from '../../core/define';
 import { content } from './content';
 
-const { blocks } = content;
-
 export const section = defineSection({
   id: 'mixing',
   slug: 'mixing',
@@ -32,32 +30,7 @@ export const section = defineSection({
     watermark: '03',
     icon: 'fader',
   },
-  blocks: [
-    {
-      kind: 'copy',
-      heading: blocks.practice.heading,
-      body: blocks.practice.body,
-    },
-    {
-      kind: 'fields',
-      heading: blocks.services.heading,
-      items: blocks.services.items,
-    },
-    {
-      kind: 'stack',
-      heading: blocks.credits.heading,
-      items: blocks.credits.items,
-    },
-    {
-      kind: 'fields',
-      heading: blocks.book.heading,
-      items: blocks.book.items,
-    },
-    {
-      kind: 'note',
-      body: blocks.note.body,
-    },
-  ],
+  blocks: content.blocks,
 });
 
 export { default as View } from '../../components/section/SectionView.astro';
