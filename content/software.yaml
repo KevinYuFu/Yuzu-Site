@@ -1,0 +1,122 @@
+# ──────────────────────────────────────────────────────────────
+#  SOFTWARE PAGE  →  /software  (and one page per project: /software/projects/<id>)
+#
+#  Edit the words after each colon. Lines starting with # are notes;
+#  they never show on the site.
+#
+#  A list is one "- " line per item. To add an item, copy a line or block.
+#  Text with a colon or a # in it goes in "double quotes".
+#
+#  Your name on the resume comes from src/content/identity.ts.
+#  {name} in the description is replaced by your name.
+# ──────────────────────────────────────────────────────────────
+
+# Page heading and browser tab
+title: Software Engineer
+nav_label: Software           # name in the site menu
+mark: SOFTWARE                # the big glitch word
+kana: ソフトウェア             # Japanese accent next to the heading
+description: "Software by {name}. Fruit-named apps, including Tangerine, a tab manager."   # search engines / link previews
+lede: Fruit-named apps. Tangerine is a tab manager. Everything else on this page is still open.
+home_blurb: Fruit-named apps · Tangerine
+
+# The Software tile on the home page
+home_tile:
+  subtitle: Fruit-named apps
+  status: Tangerine · tab manager
+
+# ── Resume header ─────────────────────────────────────────────
+resume_title: Software Engineer   # the line under your name
+
+# Path to a PDF in the public/ folder, e.g. /resume.pdf.
+# Empty: the Download PDF button shows as a placeholder.
+# The current main.pdf has the phone number on it, so it is not linked.
+pdf:
+
+# label  small caption on the left
+# text   what the visitor sees
+# link   where it goes (mailto: for email). Optional.
+# The phone number is left off on purpose: this page is public.
+links:
+  - label: EMAIL
+    text: kevin.yu.fu@gmail.com
+    link: mailto:kevin.yu.fu@gmail.com
+  - label: LINKEDIN
+    text: linkedin.com/in/kevin-yu-fu
+    link: https://ca.linkedin.com/in/kevin-yu-fu
+  - label: GITHUB
+    text: github.com/kevinyufu
+    link: https://github.com/KevinYuFu
+
+# ── Skills ────────────────────────────────────────────────────
+languages:
+  - Python
+  - PHP
+  - Java
+  - c++
+  - c#
+  - TypeScript
+  - JavaScript
+  - React
+  - SQL
+  - PostgreSQL
+  - Laravel
+  - Bash
+
+tools:
+  - Git
+  - AWS
+  - Claude Code
+
+# ── Experience (newest first) ─────────────────────────────────
+experience:
+  - company: Parallel Studios
+    position: Engineer
+    time: April 2024 – June 2025
+    points:
+      - Software Engineer for an AI driven simulation game. (Typescript, postgresql, HTMX, Tailwind)
+      - Increased control and reliability of character behavior by separating AI engines to handle dedicated tasks.
+
+  - company: Amazon
+    position: Backend Engineer
+    time: Sept 2022 – March 2024
+    points:
+      - Software Engineer on advertising web service team with focus on migrating the web service architecture to AWS. (Java, Typescript, AWS)
+
+  - company: Electronic Arts
+    position: Full Stack Engineer
+    time: Feb 2020 – Aug 2022
+    points:
+      - "Server Engineer for mobile game prototyping team, building a microservice from ground up. (PHP, Laravel, AWS: DynamoDB, ECS, Lambda)"
+      - Led a rapid prototyping initiative developing 4 games in 4 weeks. Authored game design docs, strategized daily targets, delegated tasks to artists and coordinated with engineers through UML diagrams.
+
+# ── Projects ──────────────────────────────────────────────────
+#  id   the web address: /software/projects/<id>. Lowercase, dashes, no spaces.
+projects:
+  - id: rivals-gaming-rave
+    name: Rivals Gaming Rave
+    time: Dec 2025 - March 2026
+    points:
+      - Founder of Rivals, a gaming rave which combining esports competitions with high energy music to build a new party experience for gamers.
+
+  - id: jstdrmn-academy-manager
+    name: JSTDRMN Academy Manager
+    time: Oct 2025 - Present
+    points:
+      - Lead the academy division of an artist incubator, designing and delivering result driven music production courses that help students build release ready tracks and performance skills.
+      - Handle marketting and social media.
+      - Manage staff, interns, and project logistics from planning through completion.
+
+  - id: ultimate-tab-manager
+    name: Ultimate Tab Manager
+    time: April 2026 - Present
+    points:
+      - Design and developed an advanced tab manager for tab hoarders.
+
+# ── Education ─────────────────────────────────────────────────
+education:
+  school: University of Waterloo
+  lines:
+    - B.S. Computer Science
+    - Music Minor
+    - Graduated April 2019
