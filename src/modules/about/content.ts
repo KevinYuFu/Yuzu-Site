@@ -1,56 +1,22 @@
-import { gap, text } from '../../core/copy';
-import { identity } from '../../content/identity';
-
 /**
- * About page words.
- * module.ts wires these into the section. Shared names stay in identity.ts.
+ * Reads content/about.yaml, the About page's words.
+ * Edit the YAML file, not this one. This file only checks its shape.
  */
-export const words = {
-  navLabel: 'About',
-  title: 'About',
-  mark: 'ABOUT',
-  kana: 'プロフィール',
+import raw from '../../../content/about.yaml';
+import { blocks, pageFields, readContent, z } from '../../core/content-file';
+
+const data = readContent('content/about.yaml', z.object({ ...pageFields, blocks }), raw);
+
+/** Fills defineSection (titles, tile lines, blocks). */
+export const content = {
+  navLabel: data.nav_label,
+  title: data.title,
+  mark: data.mark,
+  kana: data.kana,
   signal: 'SIG.BIO // YU.SYS',
-  description: `About ${identity.personalName}, artist name ${identity.artistName}.`,
-  lede: `${identity.personalName}. Artist name ${identity.artistName}.`,
-  homeBlurb: identity.personalName,
-
-  tile: {
-    subtitle: identity.personalName,
-    status: `Artist name ${identity.artistName}`,
-  },
-
-  name: {
-    heading: 'Name',
-    items: [
-      { label: 'Display name', value: text(identity.personalName) },
-      { label: 'Artist name', value: text(identity.artistName) },
-      { label: 'Tagline', value: gap('one-line tagline') },
-      { label: 'Based', value: text('Toronto') },
-    ],
-  },
-
-  who: {
-    heading: 'Who',
-    body: text(identity.mainBio),
-  },
-
-  values: {
-    heading: 'Values',
-    body: gap('what drives you'),
-  },
-
-  funFacts: {
-    heading: 'Fun facts',
-    items: [
-      {
-        title: gap('fact'),
-        rows: [{ label: 'Detail', value: gap('detail') }],
-      },
-    ],
-  },
-
-  signals: {
-    heading: 'Signals',
-  },
+  description: data.description,
+  lede: data.lede,
+  homeBlurb: data.home_blurb,
+  tile: data.home_tile,
+  blocks: data.blocks,
 };

@@ -1,0 +1,60 @@
+# ──────────────────────────────────────────────────────────────
+#  ABOUT PAGE  →  /about
+#
+#  Edit the words after each colon. Lines starting with # are notes;
+#  they never show on the site.
+#
+#  Leave a value empty and the site shows a [placeholder] there.
+#  Text with a colon or a # in it goes in "double quotes".
+#
+#  These come from src/content/identity.ts and src/content/bio.ts,
+#  so they stay written in one place:
+#    {name}       your name
+#    {artist}     your artist name
+#    {main_bio}   your main bio (also on the home page)
+# ──────────────────────────────────────────────────────────────
+
+# Page heading and browser tab
+title: About
+nav_label: About              # name in the site menu
+mark: ABOUT                   # the big glitch word
+kana: プロフィール             # Japanese accent next to the heading
+description: "About {name}, artist name {artist}."   # search engines / link previews
+lede: "{name}. Artist name {artist}."
+home_blurb: "{name}"
+
+# The About tile on the home page
+home_tile:
+  subtitle: "{name}"
+  status: "Artist name {artist}"
+
+# ── Page blocks, top to bottom ────────────────────────────────
+#  Each block starts with "- ". What you write sets its look:
+#    heading + text     a paragraph
+#    heading + fields   label: value lines
+#    heading + cards    a stack of cards, each with a title and fields
+#    heading + pages    links to the other pages (identity or utility)
+#    note               a short aside
+# ──────────────────────────────────────────────────────────────
+blocks:
+  - heading: Name
+    fields:
+      Display name: "{name}"
+      Artist name: "{artist}"
+      Tagline:                # one-line tagline
+      Based: Toronto
+
+  - heading: Who
+    text: "{main_bio}"
+
+  - heading: Values
+    text:                     # what drives you
+
+  - heading: Fun facts
+    cards:                    # one card per fact; copy from "- title:" down
+      - title:                # fact
+        fields:
+          Detail:
+
+  - heading: Signals
+    pages: identity
