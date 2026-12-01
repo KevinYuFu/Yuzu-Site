@@ -1,6 +1,6 @@
 /**
- * Names are written only in src/content/identity.ts.
- * Bio sentences in src/content/bio.ts may still say the name, because that copy is fixed.
+ * Names are written in content/identity.yaml. No file under src/ writes one.
+ * src/content/identity.ts holds the language tag of the Chinese name.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -9,7 +9,6 @@ import { fileURLToPath } from 'node:url';
 const root = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 const allow = new Set([
   'src/content/identity.ts',
-  'src/content/bio.ts',
 ]);
 const needles = ['Yu Fu', 'Yuzu', 'YUZU', '傅宇', 'ユズ', 'zh-Hant'];
 
@@ -39,4 +38,4 @@ if (hits.length) {
   process.exit(1);
 }
 
-console.log('identity literals stay in src/content/identity.ts');
+console.log('names stay in content/identity.yaml');

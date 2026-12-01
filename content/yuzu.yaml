@@ -7,7 +7,7 @@
 #  Leave a value empty and the site shows a [placeholder] there.
 #  Text with a colon or a # in it goes in "double quotes".
 #
-#  These come from src/content/identity.ts and src/content/bio.ts,
+#  These come from content/identity.yaml,
 #  so they stay written in one place:
 #    {artist}         your artist name
 #    {artist_mark}    the artist name in capitals, for the glitch word
