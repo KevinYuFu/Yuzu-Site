@@ -1,0 +1,67 @@
+# ──────────────────────────────────────────────────────────────
+#  ARTIST PAGE  →  /yuzu
+#
+#  Edit the words after each colon. Lines starting with # are notes;
+#  they never show on the site.
+#
+#  Leave a value empty and the site shows a [placeholder] there.
+#  Text with a colon or a # in it goes in "double quotes".
+#
+#  These come from src/content/identity.ts and src/content/bio.ts,
+#  so they stay written in one place:
+#    {artist}         your artist name
+#    {artist_mark}    the artist name in capitals, for the glitch word
+#    {chinese_name}   your Chinese name
+#    {artist_bio}     the EPK bio
+# ──────────────────────────────────────────────────────────────
+
+# Page heading and browser tab
+title: "{artist}"
+nav_label: "{artist}"         # name in the site menu
+mark: "{artist_mark}"         # the big glitch word
+kana: "{chinese_name}"        # accent next to the heading
+description: "{artist} — hyperbass, hyperpop vocals, bass music, and J-pop chords."   # search engines / link previews
+lede: Artist
+home_blurb: Hyperbass · hyperpop · J-pop chords
+
+# The artist tile on the home page
+home_tile:
+  subtitle: Artist
+  status: Bass music · J-pop chords
+
+# ── Page blocks, top to bottom ────────────────────────────────
+#  Each block starts with "- ". What you write sets its look:
+#    heading + text     a paragraph
+#    heading + fields   label: value lines
+#    heading + cards    a stack of cards, each with a title and fields
+#    note               a short aside
+# ──────────────────────────────────────────────────────────────
+blocks:
+  - heading: About
+    text: "{artist_bio}"
+
+  - heading: Sound
+    text: Hyperbass, hyperpop vocals, bass music, J-pop chords.
+
+  - heading: Listen
+    fields:
+      SoundCloud:             # SoundCloud URL
+      Mixcloud:               # Mixcloud URL
+      Spotify:                # Spotify URL
+      YouTube:                # YouTube URL
+      Instagram:              # Instagram URL
+
+  - heading: Releases
+    cards:                    # one card per release; copy from "- title:" down
+      - title:                # release title
+        fields:
+          What it is:         # release, mix, or set
+          Link:
+
+  - heading: Bookings
+    fields:
+      Available for:          # what to book
+      How to book:
+      Past venues:            # venues or events
+
+  - note: No release titles, credits, or venues are shown until they are supplied.

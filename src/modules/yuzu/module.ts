@@ -1,12 +1,9 @@
 /**
- * Wiring for the artist page. The words are in ./content.
+ * Wiring for the artist page. The words are in content/yuzu.yaml.
  */
-import { text } from '../../core/copy';
 import { defineSection } from '../../core/define';
 import { identity } from '../../content/identity';
 import { content } from './content';
-
-const { blocks } = content;
 
 export const section = defineSection({
   id: 'yuzu',
@@ -31,41 +28,11 @@ export const section = defineSection({
     rowSpan: 3,
     code: 'MOD-02',
     subtitle: content.tile.subtitle,
-    status: text(content.tile.status),
+    status: content.tile.status,
     watermark: '02',
     icon: 'wave',
   },
-  blocks: [
-    {
-      kind: 'copy',
-      heading: blocks.about.heading,
-      body: blocks.about.body,
-    },
-    {
-      kind: 'copy',
-      heading: blocks.sound.heading,
-      body: blocks.sound.body,
-    },
-    {
-      kind: 'fields',
-      heading: blocks.listen.heading,
-      items: blocks.listen.items,
-    },
-    {
-      kind: 'stack',
-      heading: blocks.releases.heading,
-      items: blocks.releases.items,
-    },
-    {
-      kind: 'fields',
-      heading: blocks.bookings.heading,
-      items: blocks.bookings.items,
-    },
-    {
-      kind: 'note',
-      body: blocks.note.body,
-    },
-  ],
+  blocks: content.blocks,
 });
 
 export { default as View } from '../../components/section/SectionView.astro';
