@@ -16,7 +16,6 @@ export const section = defineSection({
   signal: content.signal,
   description: content.description,
   lede: content.lede,
-  homeBlurb: content.homeBlurb,
   tile: {
     size: 'mid',
     col: 8,

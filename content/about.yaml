@@ -21,7 +21,6 @@ mark: ABOUT                   # the big glitch word
 kana: プロフィール             # Japanese accent next to the heading
 description: "About {name}, artist name {artist}."   # search engines / link previews
 lede: "{name}. Artist name {artist}."
-home_blurb: "{name}"
 
 # The About tile on the home page
 home_tile:

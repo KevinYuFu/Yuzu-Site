@@ -15,7 +15,6 @@ mark: TEACHER                 # the big glitch word at the top
 kana: ティーチャー             # Japanese accent next to the heading
 description: "Teaching: JSTDRMN Academy DJ Bootcamp and piano lessons."   # search engines / link previews
 lede: JSTDRMN Academy DJ Bootcamp. Piano lessons.
-home_blurb: DJ Bootcamp · piano
 
 # The Teacher tile on the home page
 home_tile:

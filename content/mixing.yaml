@@ -16,7 +16,6 @@ mark: MASTER                  # the big glitch word
 kana: マスタリング             # Japanese accent next to the heading
 description: "Mixing and mastering by {name}."   # search engines / link previews
 lede: Mixing and mastering. Services, credits, and rates are not filled in yet.
-home_blurb: Mixing & mastering
 
 # The Mixing tile on the home page
 home_tile:

@@ -17,7 +17,6 @@ const required = [
   'signal',
   'description',
   'lede',
-  'homeBlurb',
   'blocks',
   'tile',
 ] as const;

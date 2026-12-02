@@ -12,7 +12,6 @@ export const content = {
   signal: `SIG.AUD // ${identity.artistMark}.SYS`,
   description: data.description,
   lede: data.lede,
-  homeBlurb: data.home_blurb,
   tile: data.home_tile,
   blocks: data.blocks,
 };

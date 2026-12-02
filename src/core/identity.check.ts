@@ -35,7 +35,6 @@ export function assertIdentityModels(): void {
 
   same('about personal name', fieldValue(about, 'Name', 'Display name'), identity.personalName);
   same('about artist name', fieldValue(about, 'Name', 'Artist name'), identity.artistName);
-  same('about blurb', about.homeBlurb, identity.personalName);
   same('about who', copyBody(about, 'Who'), identity.mainBio);
 
   const [accent, ...rest] = identity.personalName.split(' ');
