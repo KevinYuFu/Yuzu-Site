@@ -26,6 +26,26 @@ home_tile:
 approach: |
   I teach the way I learn best: through excitement and muscle memory. I break the "vibes" of a craft into clear rules, show them in action, then give you fun practice until you stop thinking and just do it. Mistakes are welcome, and I cheer for them. My favourite is one-on-one: I find exactly what you're missing, and use analogies from your own world to get you to the next level.
 
+# ── Fixed labels ──────────────────────────────────────────────
+#  Small words around the page. The *_kana lines are the Japanese
+#  accent shown next to the English.
+# ──────────────────────────────────────────────────────────────
+labels:
+  approach: Approach              # above the approach paragraph
+  approach_kana: おしえかた
+  classes: Classes                # above the class tiles
+  classes_kana: クラス
+  choose: Choose a class          # heading above the class tiles
+  view: VIEW                      # bottom of each class tile
+  view_kana: 詳細
+  # Class page (/teacher/<id>)
+  details: Class details          # read out by screen readers
+  what_i_teach: What I teach
+  who_its_for: Who it's for
+  format: Format
+  back: ← BACK TO TEACHER         # link at the bottom
+  description: "classes with {name}."   # search engines; comes after the class name
+
 # ── Classes ───────────────────────────────────────────────────
 #  One block per class, in the order they appear.
 #  To add a class, copy a block (from "- id:" down) and change it.
