@@ -41,6 +41,7 @@ Kevin edits the site's words himself. All copy is in plain YAML files in `conten
 
 - README, docs and code comments describe how things are. Never "moved to", "now", "still", "not yet", "done so far". Change history goes only in commit messages and PR descriptions.
 - Short, plain sentences. Say what a file is for and where to edit.
+- In code, write a comment only for what the code cannot show, such as why something is done. No comments that restate an import, a file path, or what a function plainly does.
 
 ## Pull requests
 

@@ -1,7 +1,3 @@
-/**
- * Reads content/teacher.yaml, the Teacher page's words.
- * Edit the YAML file, not this one. This file only checks its shape.
- */
 import raw from '../../../content/teacher.yaml';
 import { copy, pageFields, readContent, z } from '../../core/content-file';
 import type { TextValue, TileIcon } from '../../core/types';
@@ -34,7 +30,6 @@ const schema = z.object({
 
 const data = readContent('content/teacher.yaml', schema, raw);
 
-/** Fills defineSection (titles, tile lines). */
 export const content = {
   navLabel: data.nav_label,
   title: data.title,
