@@ -4,7 +4,7 @@
  *
  * `content` fills defineSection (titles, tile lines).
  * `resume` is the resume the page prints. The name comes from
- * src/content/identity.ts.
+ * content/identity.yaml.
  */
 import raw from '../../../content/software.yaml';
 import { identity } from '../../content/identity';

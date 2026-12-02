@@ -26,7 +26,7 @@ export const copy = (hint: string) =>
 
 /**
  * Words in {braces} that a content file may use. Names stay written
- * once, in src/content/identity.ts.
+ * once, in content/identity.yaml.
  */
 const tokens: Record<string, string> = {
   '{name}': identity.personalName,

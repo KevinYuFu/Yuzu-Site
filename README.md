@@ -18,7 +18,7 @@ Node is pinned in `.node-version` (24.18.0).
 
 `npm run build` runs `npm run check` first. That check does two things:
 
-- Identity check. Names stay in `src/content/`.
+- Identity check. Names stay in `content/identity.yaml`.
 - CSS-import rule. A file may import CSS only from its own folder.
 
 ## Where things live
@@ -29,7 +29,7 @@ Node is pinned in `.node-version` (24.18.0).
   - `content.ts` — reads that page's YAML file
   - `module.ts` — the wiring (route, order, home tile)
   - `.astro` — the view, when that section has its own
-- `src/content/` — shared identity and bio. This is the single source for names and bios. `identity.ts` holds the names. `bio.ts` holds the bios. `profile.ts` is the home portrait.
+- `src/content/` — `identity.ts` reads `content/identity.yaml` (names and bios). `profile.ts` is the home portrait.
 - `src/components/<name>/` — each component in its own folder, with its CSS in that same folder.
 - `src/styles/theme.css` — shared theme. `src/layouts/Base.astro` is the file that imports it.
 - `src/pages/` — home (`index.astro`), one page per section (`[slug].astro`), a 404, plus project pages at `software/projects/[slug].astro` and class pages at `teacher/[id].astro`.
@@ -56,12 +56,12 @@ Old links: `/music` goes to `/teacher`. `/producer` and `/artist` go to `/yuzu`.
 ## Edit text
 
 - A page: `content/<page>.yaml`. Notes at the top of each file explain how to edit it.
-- A name or a shared bio: `src/content/identity.ts` or `src/content/bio.ts`.
+- A name or a shared bio: `content/identity.yaml`.
 - The home portrait: `src/content/profile.ts`.
 
 An empty value shows as `[placeholder: …]`. If a field is misspelled or missing, `npm run build` stops and names the file and the field.
 
-Page files use `{name}`, `{artist}`, `{artist_mark}`, `{chinese_name}`, `{main_bio}`, and `{artist_bio}`. They are filled from `src/content/`, so names and bios are written once. The identity check fails the build if a name is written in another file under `src/`.
+Page files use `{name}`, `{artist}`, `{artist_mark}`, `{chinese_name}`, `{main_bio}`, and `{artist_bio}`. They are filled from `content/identity.yaml`, so names and bios are written once. The identity check fails the build if a name is written in another file under `src/`.
 
 Files in `docs/content/` are planning notes. The site does not read them.
 

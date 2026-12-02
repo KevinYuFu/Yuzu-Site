@@ -7,7 +7,7 @@
 #  A list is one "- " line per item. To add an item, copy a line or block.
 #  Text with a colon or a # in it goes in "double quotes".
 #
-#  Your name on the resume comes from src/content/identity.ts.
+#  Your name on the resume comes from content/identity.yaml.
 #  {name} in the description is replaced by your name.
 # ──────────────────────────────────────────────────────────────
 
