@@ -14,3 +14,6 @@ description: "{name} ({artist}): software, music production, mixing and masterin
 
 # Describes the portrait for screen readers and when the image fails to load.
 portrait_alt: "{name} sitting on a tall stool, in a black and white hoodie and cargo pants."
+
+# The link at the bottom of the bio card, next to the portrait.
+bio_link: READ FULL BIO
