@@ -1,7 +1,7 @@
 import raw from '../../../content/rivals.yaml';
 import { blocks, pageFields, readContent, z } from '../../core/content-file';
 
-const data = readContent('content/rivals.yaml', z.object({ ...pageFields, blocks }), raw);
+const data = readContent('content/rivals.yaml', z.object({ ...pageFields, lede: z.string(), blocks }), raw);
 
 export const content = {
   navLabel: data.nav_label,

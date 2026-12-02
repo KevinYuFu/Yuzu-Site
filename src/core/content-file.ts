@@ -64,7 +64,6 @@ export const pageFields = {
   mark: z.string(),
   kana: z.string(),
   description: z.string(),
-  lede: z.string(),
   home_tile: z.object({ subtitle: z.string(), status: copy('status') }),
 };
 

@@ -59,7 +59,6 @@ export const content = {
   kana: data.kana,
   signal: 'SIG.APP // FRUIT.SYS',
   description: data.description,
-  lede: data.lede,
   tile: data.home_tile,
 };
 
