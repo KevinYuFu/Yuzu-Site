@@ -4,7 +4,11 @@ import { identity } from './identity';
 
 const data = readContent(
   'content/home.yaml',
-  z.strictObject({ description: z.string().min(1), portrait_alt: z.string().min(1) }),
+  z.strictObject({
+    description: z.string().min(1),
+    portrait_alt: z.string().min(1),
+    bio_link: z.string().min(1),
+  }),
   raw,
 );
 
@@ -24,6 +28,7 @@ export interface HubProfile {
   bio: string;
   /** Where the full bio lives. */
   bioHref: string;
+  bioLink: string;
 }
 
 export const hubProfile: HubProfile = {
@@ -40,4 +45,5 @@ export const hubProfile: HubProfile = {
   chineseName: identity.chineseName,
   bio: identity.mainBio,
   bioHref: '/about',
+  bioLink: data.bio_link,
 };
