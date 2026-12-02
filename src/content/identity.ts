@@ -1,10 +1,4 @@
-/**
- * Reads content/identity.yaml: names and bios, written once.
- * Edit the YAML file, not this one.
- *
- * This file does not use readContent, because readContent fills
- * {tokens} from the values read here.
- */
+/** Does not use readContent, because readContent fills {tokens} from the values read here. */
 import { z } from 'astro/zod';
 import raw from '../../content/identity.yaml';
 
@@ -31,9 +25,7 @@ export const identity = {
     text: data.chinese_name,
     lang: 'zh-Hant',
   } as const,
-  /** Main Hub and About. */
   mainBio: data.main_bio,
-  /** EPK bio on the artist page. */
   artistBio: data.artist_bio,
 };
 

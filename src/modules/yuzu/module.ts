@@ -1,6 +1,3 @@
-/**
- * Wiring for the artist page. The words are in content/yuzu.yaml.
- */
 import { defineSection } from '../../core/define';
 import { identity } from '../../content/identity';
 import { content } from './content';

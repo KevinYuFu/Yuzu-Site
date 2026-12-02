@@ -1,6 +1,3 @@
-/**
- * Wiring for the Mixing page. The words are in ./content.
- */
 import { defineSection } from '../../core/define';
 import { content } from './content';
 

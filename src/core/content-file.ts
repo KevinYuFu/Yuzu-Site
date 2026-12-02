@@ -24,10 +24,7 @@ export const copy = (hint: string) =>
     .nullish()
     .transform((value) => toText(value, hint));
 
-/**
- * Words in {braces} that a content file may use. Names stay written
- * once, in content/identity.yaml.
- */
+/** Words in {braces} that a content file may use. */
 const tokens: Record<string, string> = {
   '{name}': identity.personalName,
   '{artist}': identity.artistName,

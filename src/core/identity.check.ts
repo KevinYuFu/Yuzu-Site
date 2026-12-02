@@ -11,7 +11,7 @@ import type { Block, SectionModule } from './types';
 import { identity } from '../content/identity';
 
 /**
- * Feature models must be filled from content/identity.yaml, not a second copy of a name.
+ * Pages must show the names from `identity`, not a second copy of a name.
  * The build runs this from the composition root.
  */
 export function assertIdentityModels(): void {

@@ -1,11 +1,3 @@
-/**
- * Reads content/software.yaml, the Software page's words.
- * Edit the YAML file, not this one. This file only checks its shape.
- *
- * `content` fills defineSection (titles, tile lines).
- * `resume` is the resume the page prints. The name comes from
- * content/identity.yaml.
- */
 import raw from '../../../content/software.yaml';
 import { identity } from '../../content/identity';
 import { pageFields, readContent, z } from '../../core/content-file';
@@ -39,7 +31,6 @@ const schema = z.object({
 
 const data = readContent('content/software.yaml', schema, raw);
 
-/** Fills defineSection (titles, tile lines). */
 export const content = {
   navLabel: data.nav_label,
   title: data.title,
@@ -58,7 +49,6 @@ export interface ResumeLink { label: string; text: string; href?: string }
 
 const [nameAccent, ...nameRest] = identity.personalName.split(' ');
 
-/** The resume the Software page prints. ResumeView.astro only renders it. */
 export const resume = {
   name: { accent: nameAccent, rest: nameRest.join(' ') },
   title: data.resume_title,
