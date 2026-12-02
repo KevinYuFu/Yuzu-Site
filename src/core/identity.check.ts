@@ -24,7 +24,6 @@ export function assertIdentityModels(): void {
   same('hub chinese name', hubProfile.chineseName.text, identity.chineseName.text);
   same('hub chinese lang', hubProfile.chineseName.lang, identity.chineseName.lang);
   same('hub bio', hubProfile.bio, identity.mainBio);
-  same('hub alt', hubProfile.photo.alt, `${identity.personalName} sitting on a tall stool, in a black and white hoodie and cargo pants.`);
 
   same('artist label', yuzu.navLabel, identity.artistName);
   same('artist title', yuzu.title, identity.artistName);

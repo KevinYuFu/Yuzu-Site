@@ -35,6 +35,3 @@ export function pageTitle(page?: string): string {
     ? `${page} — ${identity.artistName}`
     : `${identity.artistName} — ${identity.personalName}`;
 }
-
-export const homeDescription =
-  `${identity.personalName} (${identity.artistName}): software, music production, mixing and mastering, teaching, and the Rivals event.`;
