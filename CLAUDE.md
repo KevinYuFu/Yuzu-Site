@@ -7,7 +7,7 @@ Kevin's ("Yuzu") personal website. Modern, interactive, scroll-reveal site repre
 four identities: Software Engineer, Music Teacher, Rivals (event), DJ/Artist.
 
 ## Stack
-- **Astro** + **Tailwind CSS**, deployed to **Cloudflare Pages**, source on **GitHub**.
+- **Astro** + **Tailwind CSS**, deployed to **Vercel**, source on **GitHub**.
 - Content authored as markdown in `docs/content/`.
 - Interactive islands for animation/scroll-reveal.
 

@@ -59,7 +59,7 @@ Modern, interactive, alive — not a static brochure.
 | Animation | Scroll-reveal + motion via islands (GSAP / Framer Motion — TBD at build) |
 | Content | **Markdown** files in `docs/content/` (what you fill out) |
 | Source of truth | **GitHub repo** |
-| Hosting | **Cloudflare Pages** (auto-deploy on push) |
+| Hosting | **Vercel** (auto-deploy on push) |
 | Domain | TBD — buy before launch (~$10/yr) |
 
 ## Content storage workflow
