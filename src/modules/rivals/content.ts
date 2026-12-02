@@ -11,7 +11,6 @@ export const content = {
   signal: 'SIG.EVT // RIVALS.SYS',
   description: data.description,
   lede: data.lede,
-  homeBlurb: data.home_blurb,
   tile: data.home_tile,
   blocks: data.blocks,
 };

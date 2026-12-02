@@ -60,7 +60,6 @@ export const content = {
   signal: 'SIG.APP // FRUIT.SYS',
   description: data.description,
   lede: data.lede,
-  homeBlurb: data.home_blurb,
   tile: data.home_tile,
 };
 

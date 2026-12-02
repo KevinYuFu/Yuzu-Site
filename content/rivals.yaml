@@ -16,7 +16,6 @@ mark: RIVALS                  # the big glitch word
 kana: ライバルズ               # Japanese accent next to the heading
 description: "Rivals, an event run by {name}."   # search engines / link previews
 lede: "An event run by {name}. What it is, when it happens, and how to join are not filled in yet."
-home_blurb: Event
 
 # The Rivals tile on the home page
 home_tile:

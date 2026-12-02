@@ -73,8 +73,6 @@ export interface SectionModule {
   signal: string;
   description: string;
   lede: string;
-  /** One line in the home channel list. */
-  homeBlurb: string;
   /** Floating menu tile on the home page. */
   tile: HomeTile;
   blocks: Block[];

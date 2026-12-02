@@ -22,7 +22,6 @@ mark: "{artist_mark}"         # the big glitch word
 kana: "{chinese_name}"        # accent next to the heading
 description: "{artist} — hyperbass, hyperpop vocals, bass music, and J-pop chords."   # search engines / link previews
 lede: Artist
-home_blurb: Hyperbass · hyperpop · J-pop chords
 
 # The artist tile on the home page
 home_tile:

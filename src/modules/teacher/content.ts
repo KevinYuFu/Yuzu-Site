@@ -53,7 +53,6 @@ export const content = {
   signal: 'SIG.EDU // ACADEMY.SYS',
   description: data.description,
   lede: data.lede,
-  homeBlurb: data.home_blurb,
   tile: data.home_tile,
 };
 

@@ -16,7 +16,6 @@ mark: CONTACT                 # the big glitch word
 kana: コンタクト               # Japanese accent next to the heading
 description: "Contact {name} ({artist}). Public details are not filled in yet."   # search engines / link previews
 lede: Public contact details are not filled in yet.
-home_blurb: "Reach {name}"
 
 # The Contact tile on the home page
 home_tile:
