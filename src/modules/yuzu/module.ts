@@ -1,6 +1,4 @@
-/**
- * Wiring for the artist page. The words are in content/yuzu.yaml.
- */
+/** Wiring for the artist page: route, order, and home tile. */
 import { defineSection } from '../../core/define';
 import { identity } from '../../content/identity';
 import { content } from './content';

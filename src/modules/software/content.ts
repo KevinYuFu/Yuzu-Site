@@ -1,10 +1,9 @@
 /**
- * Reads content/software.yaml, the Software page's words.
- * Edit the YAML file, not this one. This file only checks its shape.
+ * Checks the Software page's YAML file and passes its words on.
+ * Edit the YAML file, not this one.
  *
  * `content` fills defineSection (titles, tile lines).
- * `resume` is the resume the page prints. The name comes from
- * content/identity.yaml.
+ * `resume` is the resume the page prints.
  */
 import raw from '../../../content/software.yaml';
 import { identity } from '../../content/identity';

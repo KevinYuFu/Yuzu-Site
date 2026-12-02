@@ -1,6 +1,4 @@
-/**
- * Wiring for the Mixing page. The words are in ./content.
- */
+/** Wiring for the Mixing page: route, order, and home tile. */
 import { defineSection } from '../../core/define';
 import { content } from './content';
 

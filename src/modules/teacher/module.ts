@@ -1,6 +1,4 @@
-/**
- * Wiring for the Teacher page. The words are in ./content.
- */
+/** Wiring for the Teacher page: route, order, and home tile. */
 import { defineSection } from '../../core/define';
 import { content } from './content';
 

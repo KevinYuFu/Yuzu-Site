@@ -1,6 +1,6 @@
 /**
- * Reads content/teacher.yaml, the Teacher page's words.
- * Edit the YAML file, not this one. This file only checks its shape.
+ * Checks the Teacher page's YAML file and passes its words on.
+ * Edit the YAML file, not this one.
  */
 import raw from '../../../content/teacher.yaml';
 import { copy, pageFields, readContent, z } from '../../core/content-file';

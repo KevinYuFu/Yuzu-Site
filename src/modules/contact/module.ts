@@ -1,7 +1,7 @@
+/** Wiring for the Contact page: route, order, and home tile. */
 import { defineSection } from '../../core/define';
 import { content } from './content';
 
-/** Contact wiring: route, order, and home tile. Words are in content/contact.yaml. */
 export const section = defineSection({
   id: 'contact',
   slug: 'contact',

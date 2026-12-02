@@ -1,7 +1,7 @@
+/** Wiring for the About page: route, order, and home tile. */
 import { defineSection } from '../../core/define';
 import { content } from './content';
 
-/** About wiring: route, order, and home tile. Words are in content/about.yaml. */
 export const section = defineSection({
   id: 'about',
   slug: 'about',

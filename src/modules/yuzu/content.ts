@@ -1,6 +1,6 @@
 /**
- * Reads content/yuzu.yaml, the artist page's words.
- * Edit the YAML file, not this one. This file only checks its shape.
+ * Checks the artist page's YAML file and passes its words on.
+ * Edit the YAML file, not this one.
  */
 import raw from '../../../content/yuzu.yaml';
 import { identity } from '../../content/identity';

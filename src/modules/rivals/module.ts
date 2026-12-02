@@ -1,7 +1,7 @@
+/** Wiring for the Rivals page: route, order, and home tile. */
 import { defineSection } from '../../core/define';
 import { content } from './content';
 
-/** Rivals wiring: route, order, and home tile. Words are in content/rivals.yaml. */
 export const section = defineSection({
   id: 'rivals',
   slug: 'rivals',

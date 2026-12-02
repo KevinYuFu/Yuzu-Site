@@ -1,5 +1,5 @@
 /**
- * Reads content/identity.yaml: names and bios, written once.
+ * Checks the names and bios YAML file and passes them on.
  * Edit the YAML file, not this one.
  *
  * This file does not use readContent, because readContent fills

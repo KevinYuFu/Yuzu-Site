@@ -1,6 +1,6 @@
 /**
- * Reads content/about.yaml, the About page's words.
- * Edit the YAML file, not this one. This file only checks its shape.
+ * Checks the About page's YAML file and passes its words on.
+ * Edit the YAML file, not this one.
  */
 import raw from '../../../content/about.yaml';
 import { blocks, pageFields, readContent, z } from '../../core/content-file';
