@@ -7,7 +7,7 @@ import SiteHeader from '../components/site-header/SiteHeader.astro';
 import SkipLink from '../components/skip-link/SkipLink.astro';
 import Vignette from '../components/vignette/Vignette.astro';
 import { homeDescription } from '../content/home';
-import { pageTitle } from '../content/identity';
+import { identity, pageTitle } from '../content/identity';
 
 interface Props {
   title?: string;
@@ -22,6 +22,7 @@ const {
   shell = 'page',
 } = Astro.props;
 const home = shell === 'home';
+const url = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -34,6 +35,12 @@ const home = shell === 'home';
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={identity.artistName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta name="twitter:card" content="summary" />
   </head>
   <body class={home ? 'is-home' : undefined}>
     {!home && <SignalField />}
