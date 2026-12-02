@@ -2,9 +2,13 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import yaml from '@rollup/plugin-yaml';
+import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
+  // The live address. Used for the sitemap.
+  site: 'https://yuzutofu.vercel.app',
+  integrations: [sitemap()],
   // Static output — builds to /dist for Cloudflare Pages. No adapter needed yet.
   // Old routes, kept so existing links still land on the current page.
   // Static output has no adapter, so each entry becomes an HTML redirect page.
