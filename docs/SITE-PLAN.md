@@ -40,8 +40,8 @@ Visual language is the saved datamosh / neo-Tokyo title loops: `#121212` field,
 + Dela Gothic One + Noto Sans JP + Space Mono, HUD chrome (信号異常, 未来信号, scanlines).
 Motion is CSS plus one small canvas, and it shuts off under `prefers-reduced-motion`.
 
-`docs/content/*.md` is still unfilled. Pages use `[placeholder]` for anything that is not
-a supplied fact. Do not invent bio, credits, clients, release names, or prices.
+Site words are in `content/*.yaml`. An empty value shows as `[placeholder]`. Fill in only
+supplied facts. Do not invent bio, credits, clients, release names, or prices.
 
 ## Design direction
 Modern, interactive, alive — not a static brochure.
@@ -57,21 +57,21 @@ Modern, interactive, alive — not a static brochure.
 | Framework | **Astro** (static shell + interactive islands) |
 | Styling | **Tailwind CSS** |
 | Animation | Scroll-reveal + motion via islands (GSAP / Framer Motion — TBD at build) |
-| Content | **Markdown** files in `docs/content/` (what you fill out) |
+| Content | **YAML** files in `content/` (what you fill out) |
 | Source of truth | **GitHub repo** |
 | Hosting | **Vercel** (auto-deploy on push) |
 | Domain | TBD — buy before launch (~$10/yr) |
 
 ## Content storage workflow
 - **Google Drive** = staging for raw material (photos, logos, draft text, Rivals/DJ media).
-- **GitHub repo** = the live source of truth once we build (markdown + code).
+- **GitHub repo** = the live source of truth once we build (YAML + code).
 - Drive is for *collecting*; GitHub is for *publishing*.
 
 ## What Kevin needs to do
-- [ ] Fill out the templates in `docs/content/` (in any order).
+- [ ] Fill in the words in `content/*.yaml` (in any order).
 - [ ] Drop assets in a Google Drive folder and share it (see `docs/content/assets-needed.md`).
-- [ ] Create a free **GitHub** account (I'll guide the exact steps).
-- [ ] Create a free **Cloudflare** account (for hosting, later).
+- [x] Create a free **GitHub** account.
+- [x] Create a free **Vercel** account (for hosting).
 - [ ] Pick & buy a **domain** (we'll brainstorm before launch).
 
 ## What Claude (me) will do
@@ -80,7 +80,8 @@ Modern, interactive, alive — not a static brochure.
 - [x] Slice 3: neo-Tokyo redesign — signal-index home, five identities + about/contact, plugin registry
 - [ ] Software page: each project card links to /software/projects/<slug>. Showcase pages are stubs; build them out later with real content from Yu.
 - [ ] Slice 4+: fill pages with real content, slice by slice
-- [ ] Launch: connect GitHub → Cloudflare → domain
+- [x] Launch: connect GitHub → Vercel (https://yuzutofu.vercel.app)
+- [ ] Connect a custom domain
 
 ## Working agreement
 - Feature branches + PRs; Kevin reviews and merges to main himself.
