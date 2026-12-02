@@ -8,7 +8,7 @@ four identities: Software Engineer, Music Teacher, Rivals (event), DJ/Artist.
 
 ## Stack
 - **Astro** + **Tailwind CSS**, deployed to **Vercel**, source on **GitHub**.
-- Content authored as markdown in `docs/content/`.
+- Site words are in plain YAML files in `content/`. See the `site-content` skill.
 - Interactive islands for animation/scroll-reveal.
 
 ## How we work (non-negotiable)
@@ -19,11 +19,10 @@ four identities: Software Engineer, Music Teacher, Rivals (event), DJ/Artist.
 - Explain changes like a reviewer's guide; teach as we go.
 
 ## Current status
-Slice 3 in review: neo-Tokyo glitch redesign on top of the Astro + Tailwind scaffold.
-Home is a holographic tile menu (Arknights-style cluster). Sections are plugins under `src/modules/`,
-composed by `src/core/compose.ts`: software, yuzu, mixing, teacher, rivals, about,
-contact. `docs/content/` is still unfilled — pages show `[placeholder]`s. Still to do: real
-copy, GitHub + Cloudflare accounts, and a domain. Do not deploy from this slice.
+Live at https://yuzutofu.vercel.app. Home is a holographic tile menu (Arknights-style cluster).
+Sections are plugins under `src/modules/`, composed by `src/core/compose.ts`: software, yuzu,
+mixing, teacher, rivals, about, contact. Empty values in `content/*.yaml` show as
+`[placeholder]`s. No custom domain.
 
 ## Run it
 - Node is pinned via `.node-version` (24.18.0); fnm auto-switches. Astro needs Node ≥22.12.
@@ -31,8 +30,9 @@ copy, GitHub + Cloudflare accounts, and a domain. Do not deploy from this slice.
 
 ## Layout
 - `docs/SITE-PLAN.md` — vision, decisions, roadmap, checklist (the master doc).
-- `docs/content/*.md` — fill-in templates for site content.
+- `content/*.yaml` — every word on the site. `content/identity.yaml` holds the names and bios.
+- `docs/content/*.md` — planning notes. The site does not read them.
 - `src/core/compose.ts` — composition root. Loads `src/modules/*/module.ts`.
 - `src/modules/<id>/` — one folder per section (metadata, route, view).
-- `src/pages/` — `index` (home) and `[slug]` (every registered section). `/music` → `/teacher`. `/producer` and `/artist` → `/yuzu`.
+- `src/pages/` — `index` (home), `[slug]` (every registered section), `teacher/[id]` (one page per class), `software/projects/` (one page per project) and `404`. `/music` → `/teacher`. `/producer` and `/artist` → `/yuzu`.
 - `src/layouts/Base.astro` — shared `<head>`, HUD chrome, Tailwind import.
