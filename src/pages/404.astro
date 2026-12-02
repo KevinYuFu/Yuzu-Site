@@ -4,19 +4,20 @@ import GlitchTitle from '../components/glitch-title/GlitchTitle.astro';
 import HeroMeta from '../components/section/HeroMeta.astro';
 import SectionPage from '../components/section/SectionPage.astro';
 import TextLink from '../components/section/TextLink.astro';
-import { identity, pageTitle } from '../content/identity';
+import { pageTitle } from '../content/identity';
+import { notFound } from '../content/not-found';
 ---
 
-<Base title={pageTitle('Signal lost')} description={`That page is not on the ${identity.artistName} site.`}>
+<Base title={pageTitle(notFound.title)} description={notFound.description}>
   <SectionPage>
     <header class="hero">
-      <HeroMeta index="404" kana="エラー" kanaLang="ja" signal="SIG.LOST // 0x9A00FF" />
+      <HeroMeta index="404" kana={notFound.kana} kanaLang="ja" signal="SIG.LOST // 0x9A00FF" />
       <h1>
-        <span class="sr-only">Signal lost</span>
-        <GlitchTitle text="LOST" />
+        <span class="sr-only">{notFound.title}</span>
+        <GlitchTitle text={notFound.mark} />
       </h1>
-      <p class="lede">That route is not registered.</p>
-      <TextLink href="/">Return to {identity.artistName}</TextLink>
+      <p class="lede">{notFound.message}</p>
+      <TextLink href="/">{notFound.home_link}</TextLink>
     </header>
   </SectionPage>
 </Base>
