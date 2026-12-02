@@ -1,8 +1,7 @@
 ---
-/* Teacher class detail. Generated from content.ts. */
 import Base from '../../layouts/Base.astro';
 import TeacherDetail from '../../modules/teacher/TeacherDetail.astro';
-import { identity, pageTitle } from '../../content/identity';
+import { pageTitle } from '../../content/identity';
 import { teacher, type TeachTile } from '../../modules/teacher/content';
 
 export function getStaticPaths() {
@@ -11,6 +10,6 @@ export function getStaticPaths() {
 interface Props { tile: TeachTile }
 const { tile } = Astro.props;
 ---
-<Base title={pageTitle(`${tile.title} — Teacher`)} description={`${tile.title} classes with ${identity.personalName}.`}>
+<Base title={pageTitle(`${tile.title} — Teacher`)} description={`${tile.title} ${teacher.labels.description}`}>
   <TeacherDetail tile={tile} />
 </Base>

@@ -1,11 +1,10 @@
 ---
-/* One class page. Words come from content/teacher.yaml. */
 import HubBackdrop from '../../components/hub-backdrop/HubBackdrop.astro';
 import GlitchTitle from '../../components/glitch-title/GlitchTitle.astro';
 import HeroMeta from '../../components/section/HeroMeta.astro';
 import SectionPage from '../../components/section/SectionPage.astro';
 import TextBit from '../../components/text-bit/TextBit.astro';
-import type { TeachTile } from './content';
+import { teacher, type TeachTile } from './content';
 import './teacher.css';
 
 interface Props {
@@ -13,6 +12,7 @@ interface Props {
 }
 
 const { tile } = Astro.props;
+const { labels } = teacher;
 ---
 
 <HubBackdrop />
@@ -28,13 +28,13 @@ const { tile } = Astro.props;
     </div>
   </header>
 
-  <section class="tl-block tl-classes" aria-label="Class details">
+  <section class="tl-block tl-classes" aria-label={labels.details}>
     <dl class="tl-fields">
-      <div class="tl-field"><dt>What I teach</dt><dd><TextBit value={tile.what_i_teach} /></dd></div>
-      <div class="tl-field"><dt>Who it's for</dt><dd><TextBit value={tile.who_its_for} /></dd></div>
-      <div class="tl-field"><dt>Format</dt><dd><TextBit value={tile.format} /></dd></div>
+      <div class="tl-field"><dt>{labels.what_i_teach}</dt><dd><TextBit value={tile.what_i_teach} /></dd></div>
+      <div class="tl-field"><dt>{labels.who_its_for}</dt><dd><TextBit value={tile.who_its_for} /></dd></div>
+      <div class="tl-field"><dt>{labels.format}</dt><dd><TextBit value={tile.format} /></dd></div>
     </dl>
   </section>
 
-  <a class="tl-back" href="/teacher">← BACK TO TEACHER</a>
+  <a class="tl-back" href="/teacher">{labels.back}</a>
 </SectionPage>

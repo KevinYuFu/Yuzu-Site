@@ -26,6 +26,21 @@ const schema = z.object({
       }),
     )
     .min(1),
+  labels: z.strictObject({
+    approach: z.string(),
+    approach_kana: z.string(),
+    classes: z.string(),
+    classes_kana: z.string(),
+    choose: z.string(),
+    view: z.string(),
+    view_kana: z.string(),
+    details: z.string(),
+    what_i_teach: z.string(),
+    who_its_for: z.string(),
+    format: z.string(),
+    back: z.string(),
+    description: z.string(),
+  }),
 });
 
 const data = readContent('content/teacher.yaml', schema, raw);
@@ -60,6 +75,7 @@ export interface TeachTile {
 /** Landing page copy. */
 export const teacher = {
   approach: data.approach,
+  labels: data.labels,
   tiles: data.classes.map(
     (item, i): TeachTile => ({ ...item, code: `EDU-${String(i + 1).padStart(2, '0')}` }),
   ),

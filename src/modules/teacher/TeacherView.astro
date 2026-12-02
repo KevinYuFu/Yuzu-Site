@@ -12,6 +12,7 @@ import { teacher } from './content';
 import './teacher.css';
 
 const { section, prev, next } = Astro.props as SectionViewProps;
+const { labels } = teacher;
 ---
 <HubBackdrop />
 <SectionPage class="tl">
@@ -22,14 +23,14 @@ const { section, prev, next } = Astro.props as SectionViewProps;
       <h1><span class="sr-only">{section.title}</span><GlitchTitle text={section.mark} /></h1>
     </div>
     <div class="tl-intro">
-      <p class="tl-kicker"><span lang="ja">おしえかた</span> / Approach</p>
+      <p class="tl-kicker"><span lang="ja">{labels.approach_kana}</span> / {labels.approach}</p>
       <p class="tl-approach"><TextBit value={teacher.approach} /></p>
     </div>
   </header>
 
   <section class="tl-block tl-classes" aria-labelledby="tl-classes">
-    <p class="tl-kicker"><span lang="ja">クラス</span> / Classes</p>
-    <h2 id="tl-classes" class="tl-h2">Choose a class</h2>
+    <p class="tl-kicker"><span lang="ja">{labels.classes_kana}</span> / {labels.classes}</p>
+    <h2 id="tl-classes" class="tl-h2">{labels.choose}</h2>
     <ul class="tl-grid">
       {teacher.tiles.map((t) => (
         <li class="tl-tile">
@@ -40,7 +41,7 @@ const { section, prev, next } = Astro.props as SectionViewProps;
               <span class="holo-sub"><TextBit value={t.blurb} /></span>
             </span>
             <span class="holo-foot tl-foot">
-              <span class="tl-view" aria-hidden="true">VIEW → <span lang="ja">詳細</span></span>
+              <span class="tl-view" aria-hidden="true">{labels.view} → <span lang="ja">{labels.view_kana}</span></span>
             </span>
           </HoloTile>
         </li>
