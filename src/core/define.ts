@@ -16,7 +16,6 @@ const required = [
   'kana',
   'signal',
   'description',
-  'lede',
   'blocks',
   'tile',
 ] as const;

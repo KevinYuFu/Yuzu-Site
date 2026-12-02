@@ -10,8 +10,8 @@ Kevin edits the site's words himself. All copy is in plain YAML files in `conten
 ## How a page file works
 
 - `content/<page>.yaml` starts with a header comment: what the page is, its URL, and how to edit (empty value = placeholder, quote text with `:` or `#`, `{name}` / `{artist}`).
-- Top fields come from `pageFields` in `src/core/content-file.ts`: `title`, `nav_label`, `mark`, `kana`, `description`, `lede`, `home_tile.subtitle`, `home_tile.status` (empty status = placeholder).
-- Pages on the shared section layout have `blocks:`. The block type comes from the keys:
+- Top fields come from `pageFields` in `src/core/content-file.ts`: `title`, `nav_label`, `mark`, `kana`, `description`, `home_tile.subtitle`, `home_tile.status` (empty status = placeholder).
+- Pages on the shared section layout also have `lede:` (the line under the heading) and `blocks:`. The block type comes from the keys:
   - `heading` + `text` → paragraph
   - `heading` + `fields` → `Label: value` lines, in written order
   - `heading` + `cards` → list of `{ title, fields }`

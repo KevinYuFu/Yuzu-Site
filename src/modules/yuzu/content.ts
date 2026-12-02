@@ -2,7 +2,7 @@ import raw from '../../../content/yuzu.yaml';
 import { identity } from '../../content/identity';
 import { blocks, pageFields, readContent, z } from '../../core/content-file';
 
-const data = readContent('content/yuzu.yaml', z.object({ ...pageFields, blocks }), raw);
+const data = readContent('content/yuzu.yaml', z.object({ ...pageFields, lede: z.string(), blocks }), raw);
 
 export const content = {
   navLabel: data.nav_label,

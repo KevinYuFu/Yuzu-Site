@@ -52,7 +52,6 @@ export const content = {
   kana: data.kana,
   signal: 'SIG.EDU // ACADEMY.SYS',
   description: data.description,
-  lede: data.lede,
   tile: data.home_tile,
 };
 

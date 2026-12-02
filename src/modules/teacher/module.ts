@@ -13,7 +13,6 @@ export const section = defineSection({
   kana: content.kana,
   signal: content.signal,
   description: content.description,
-  lede: content.lede,
   tile: {
     size: 'mid',
     col: 1,

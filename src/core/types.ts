@@ -72,7 +72,8 @@ export interface SectionModule {
   /** Decorative signal id in the neo-Tokyo HUD. */
   signal: string;
   description: string;
-  lede: string;
+  /** Shown by the shared section view, under the heading. */
+  lede?: string;
   /** Floating menu tile on the home page. */
   tile: HomeTile;
   blocks: Block[];

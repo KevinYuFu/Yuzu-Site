@@ -17,7 +17,6 @@ nav_label: Software           # name in the site menu
 mark: SOFTWARE                # the big glitch word
 kana: ソフトウェア             # Japanese accent next to the heading
 description: "Software by {name}. Fruit-named apps, including Tangerine, a tab manager."   # search engines / link previews
-lede: Fruit-named apps. Tangerine is a tab manager. Everything else on this page is still open.
 
 # The Software tile on the home page
 home_tile:
