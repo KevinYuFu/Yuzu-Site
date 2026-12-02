@@ -72,5 +72,6 @@ Files in `docs/content/` are planning notes. The site does not read them.
 Longer notes live in [CLAUDE.md](CLAUDE.md) and [docs/SITE-PLAN.md](docs/SITE-PLAN.md).
 
 - Work on a branch and open a PR. Leave `main` for review and merge.
+- Every PR runs `npm run build` on GitHub (`.github/workflows/build.yml`). A red ✗ means the build failed; the log names the file and field.
 - A CSS file is imported only from its own folder. The shared theme is the one exception, and only `Base.astro` imports it.
 - Leave a value empty until the real words are supplied. Bios, credits, clients, release names, and prices stay blank until they are given.
