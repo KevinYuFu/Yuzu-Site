@@ -1,6 +1,7 @@
 ---
 /* Previous and next links at the bottom of a section. */
 import './Section.css';
+import { siteLabels } from '../../content/site';
 
 interface Link {
   route: string;
@@ -16,7 +17,7 @@ interface Props {
 const { prev, next } = Astro.props;
 ---
 
-<nav class="pager" aria-label="Adjacent sections">
+<nav class="pager" aria-label={siteLabels.pager}>
   {prev && <a class="pager-prev" href={prev.route}>← {prev.index} {prev.navLabel}</a>}
   {next && <a class="pager-next" href={next.route}>{next.index} {next.navLabel} →</a>}
 </nav>

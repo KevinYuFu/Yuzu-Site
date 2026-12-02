@@ -3,17 +3,18 @@ import './SiteHeader.css';
 import Chip from '../chip/Chip.astro';
 import { composeSite } from '../../core/compose';
 import { identity } from '../../content/identity';
+import { siteLabels } from '../../content/site';
 
 const site = composeSite();
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
 <header class="site-header">
-  <a class="brand" href="/" aria-label={`${identity.artistName}, home`}>
+  <a class="brand" href="/" aria-label={siteLabels.home_link}>
     <span class="brand-mark" aria-hidden="true">{identity.artistMark}</span>
     <span class="brand-kana" lang={identity.chineseName.lang} aria-hidden="true">{identity.chineseName.text}</span>
   </a>
-  <nav class="site-nav" aria-label="Sections">
+  <nav class="site-nav" aria-label={siteLabels.menu}>
     <ul>
       {
         site.sections.map((section) => (

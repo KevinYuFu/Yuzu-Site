@@ -1,0 +1,13 @@
+# ──────────────────────────────────────────────────────────────
+#  WORDS ON EVERY PAGE
+#
+#  These are read out by screen readers. They don't show on screen,
+#  except the skip link, which appears when you press Tab.
+#
+#  {artist} is replaced by your artist name.
+# ──────────────────────────────────────────────────────────────
+
+skip_link: Skip to content        # first Tab stop on every page
+home_link: "{artist}, home"       # the logo in the top-left corner
+menu: Sections                    # the site menu, and the tiles on the home page
+pager: Adjacent sections          # previous / next links at the bottom of a page
