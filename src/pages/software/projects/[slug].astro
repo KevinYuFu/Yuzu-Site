@@ -1,5 +1,4 @@
 ---
-/* Project showcase stub. Real showcase content from Yu comes later; only name + dates from resume data here. */
 import Base from '../../../layouts/Base.astro';
 import HubBackdrop from '../../../components/hub-backdrop/HubBackdrop.astro';
 import ProjectStub from '../../../modules/software/ProjectStub.astro';
@@ -13,7 +12,7 @@ interface Props { project: ResumeProject }
 const { project } = Astro.props;
 const n = resume.projects.indexOf(project) + 1;
 ---
-<Base title={pageTitle(project.name)} description={`${project.name} project showcase (coming soon).`}>
+<Base title={pageTitle(project.name)} description={`${project.name} ${resume.labels.description}`}>
   <HubBackdrop />
   <ProjectStub project={project} n={n} />
 </Base>

@@ -27,6 +27,27 @@ const schema = z.object({
     }),
   ),
   education: z.object({ school: z.string(), lines }),
+  labels: z.strictObject({
+    download_pdf: z.string(),
+    experience: z.string(),
+    experience_kana: z.string(),
+    skills: z.string(),
+    skills_kana: z.string(),
+    languages: z.string(),
+    tools: z.string(),
+    projects: z.string(),
+    projects_kana: z.string(),
+    education: z.string(),
+    education_kana: z.string(),
+    view: z.string(),
+    view_kana: z.string(),
+    view_project: z.string(),
+    more_projects: z.string(),
+    project_kana: z.string(),
+    showcase: z.string(),
+    back: z.string(),
+    description: z.string(),
+  }),
 });
 
 const data = readContent('content/software.yaml', schema, raw);
@@ -57,6 +78,7 @@ export const resume = {
   experience: data.experience satisfies ResumeRole[],
   projects: data.projects.map(({ id, ...rest }): ResumeProject => ({ slug: id, ...rest })),
   education: data.education,
+  labels: data.labels,
   /** Public PDF of the resume. Empty => disabled placeholder button. */
   pdf: data.pdf ?? null,
 };

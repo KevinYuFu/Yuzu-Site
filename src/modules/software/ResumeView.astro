@@ -7,6 +7,7 @@ import SectionHeading from './SectionHeading.astro';
 import './resume.css';
 const { section } = Astro.props as SectionViewProps;
 const pad = (n: number) => String(n).padStart(2, '0');
+const { labels } = resume;
 ---
 <HubBackdrop />
 <main id="content" class="rv">
@@ -19,14 +20,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
       {resume.links.map((l) => <li><span class="rv-lbl">{l.label}</span>{l.href ? <a href={l.href}>{l.text}</a> : <span>{l.text}</span>}</li>)}
     </ul>
     {resume.pdf
-      ? <a class="rv-btn" href={resume.pdf} download>Download PDF ↓</a>
-      : <button class="rv-btn" disabled>[placeholder: Download PDF]</button>}
+      ? <a class="rv-btn" href={resume.pdf} download>{labels.download_pdf} ↓</a>
+      : <button class="rv-btn" disabled>[placeholder: {labels.download_pdf}]</button>}
     <span class="rv-wm" aria-hidden="true">01</span>
   </section>
 
   <div class="rv-cols">
     <section class="rv-block rv-exp">
-      <SectionHeading code="MOD-01.A" title="Experience" kana="けいれき" />
+      <SectionHeading code="MOD-01.A" title={labels.experience} kana={labels.experience_kana} />
       <ol class="rv-list">
         {resume.experience.map((x, i) => (
           <li class="rv-panel rv-card">
@@ -42,12 +43,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
     <aside class="rv-side">
       <section class="rv-block">
-        <SectionHeading code="MOD-01.B" title="Skills" kana="スキル" />
+        <SectionHeading code="MOD-01.B" title={labels.skills} kana={labels.skills_kana} />
         <div class="rv-panel rv-pad">
         <span class="rv-br" aria-hidden="true"></span>
-        <p class="rv-sub">Languages &amp; frameworks</p>
+        <p class="rv-sub">{labels.languages}</p>
         <ul class="rv-chips">{resume.skills.languages.map((s) => <li>{s}</li>)}</ul>
-        <p class="rv-sub">Tools</p>
+        <p class="rv-sub">{labels.tools}</p>
         <ul class="rv-chips rv-chips-alt">{resume.skills.tools.map((s) => <li>{s}</li>)}</ul>
         </div>
       </section>
@@ -56,27 +57,27 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   <!-- Projects slot: detailed showcases will plug in here later (e.g. a projects/ module). -->
   <section class="rv-block rv-proj" id="projects">
-    <SectionHeading code="MOD-01.C" title="Projects" kana="プロジェクト" />
+    <SectionHeading code="MOD-01.C" title={labels.projects} kana={labels.projects_kana} />
     <div class="rv-grid">
       {resume.projects.map((p, i) => (
-        <a class="rv-panel rv-card rv-link" href={`/software/projects/${p.slug}`} aria-label={`${p.name}: view project`}>
+        <a class="rv-panel rv-card rv-link" href={`/software/projects/${p.slug}`} aria-label={`${p.name}: ${labels.view_project}`}>
           <span class="rv-br" aria-hidden="true"></span>
           <div class="rv-top"><span class="rv-code">PRJ-{pad(i + 1)}</span><span class="rv-time">{p.time}</span></div>
           <h3 class="rv-co">{p.name}</h3>
           <ul class="rv-pts">{p.points.map((t) => <li>{t}</li>)}</ul>
-          <span class="rv-view" aria-hidden="true">VIEW → <span lang="ja">詳細</span></span>
+          <span class="rv-view" aria-hidden="true">{labels.view} → <span lang="ja">{labels.view_kana}</span></span>
         </a>
       ))}
       <article class="rv-panel rv-card rv-soon">
         <span class="rv-br" aria-hidden="true"></span>
         <div class="rv-top"><span class="rv-code">PRJ-++</span></div>
-        <p class="rv-co">[more projects coming soon]</p>
+        <p class="rv-co">{labels.more_projects}</p>
       </article>
     </div>
   </section>
 
   <section class="rv-block rv-eduwrap">
-    <SectionHeading code="MOD-01.D" title="Education" kana="がくれき" />
+    <SectionHeading code="MOD-01.D" title={labels.education} kana={labels.education_kana} />
     <div class="rv-panel rv-pad">
     <span class="rv-br" aria-hidden="true"></span>
     <h3 class="rv-co">{resume.education.school}</h3>

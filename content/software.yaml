@@ -25,6 +25,32 @@ home_tile:
   subtitle: Fruit-named apps
   status: Tangerine · tab manager
 
+# ── Fixed labels ──────────────────────────────────────────────
+#  Small words around the page. The *_kana lines are the Japanese
+#  accent shown next to the English.
+# ──────────────────────────────────────────────────────────────
+labels:
+  download_pdf: Download PDF      # resume button
+  experience: Experience          # section headings
+  experience_kana: けいれき
+  skills: Skills
+  skills_kana: スキル
+  languages: Languages & frameworks
+  tools: Tools
+  projects: Projects
+  projects_kana: プロジェクト
+  education: Education
+  education_kana: がくれき
+  view: VIEW                      # bottom of each project card
+  view_kana: 詳細
+  view_project: view project      # read out by screen readers, after the project name
+  more_projects: "[more projects coming soon]"
+  # Project page (/software/projects/<id>)
+  project_kana: プロジェクト
+  showcase: "[project showcase coming soon]"
+  back: ← BACK TO SOFTWARE        # link at the bottom
+  description: project showcase (coming soon).   # search engines; comes after the project name
+
 # ── Resume header ─────────────────────────────────────────────
 resume_title: Software Engineer   # the line under your name
 
