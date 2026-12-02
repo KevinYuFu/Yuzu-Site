@@ -1,4 +1,14 @@
+import raw from '../../content/home.yaml';
+import { readContent, z } from '../core/content-file';
 import { identity } from './identity';
+
+const data = readContent(
+  'content/home.yaml',
+  z.strictObject({ description: z.string().min(1), portrait_alt: z.string().min(1) }),
+  raw,
+);
+
+export const homeDescription = data.description;
 
 /** Main Hub profile: Yu's portrait and bio teaser. */
 export interface HubProfile {
@@ -24,7 +34,7 @@ export const hubProfile: HubProfile = {
     ],
     width: 711,
     height: 1600,
-    alt: `${identity.personalName} sitting on a tall stool, in a black and white hoodie and cargo pants.`,
+    alt: data.portrait_alt,
   },
   name: identity.personalName,
   chineseName: identity.chineseName,

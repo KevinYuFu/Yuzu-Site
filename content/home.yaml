@@ -1,0 +1,16 @@
+# ──────────────────────────────────────────────────────────────
+#  HOME PAGE  →  /
+#
+#  Edit the words after each colon. Lines starting with # are notes;
+#  they never show on the site.
+#
+#  Text with a colon or a # in it goes in "double quotes".
+#  {name} is replaced by your name, {artist} by your artist name.
+#  The bio under the portrait is main_bio in content/identity.yaml.
+# ──────────────────────────────────────────────────────────────
+
+# Search engines and link previews. Also used by any page without its own.
+description: "{name} ({artist}): software, music production, mixing and mastering, teaching, and the Rivals event."
+
+# Describes the portrait for screen readers and when the image fails to load.
+portrait_alt: "{name} sitting on a tall stool, in a black and white hoodie and cargo pants."

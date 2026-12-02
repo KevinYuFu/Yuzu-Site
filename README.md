@@ -29,7 +29,7 @@ Node is pinned in `.node-version` (24.18.0).
   - `content.ts` — reads that page's YAML file
   - `module.ts` — the wiring (route, order, home tile)
   - `.astro` — the view, when that section has its own
-- `src/content/` — `identity.ts` reads `content/identity.yaml` (names and bios). `profile.ts` is the home portrait.
+- `src/content/` — `identity.ts` reads `content/identity.yaml` (names and bios). `home.ts` reads `content/home.yaml` (home page description and portrait).
 - `src/components/<name>/` — each component in its own folder, with its CSS in that same folder.
 - `src/styles/theme.css` — shared theme. `src/layouts/Base.astro` is the file that imports it.
 - `src/pages/` — home (`index.astro`), one page per section (`[slug].astro`), a 404, plus project pages at `software/projects/[slug].astro` and class pages at `teacher/[id].astro`.
@@ -57,7 +57,7 @@ Old links: `/music` goes to `/teacher`. `/producer` and `/artist` go to `/yuzu`.
 
 - A page: `content/<page>.yaml`. Notes at the top of each file explain how to edit it.
 - A name or a shared bio: `content/identity.yaml`.
-- The home portrait: `src/content/profile.ts`.
+- The home page description and portrait text: `content/home.yaml`.
 
 An empty value shows as `[placeholder: …]`. If a field is misspelled or missing, `npm run build` stops and names the file and the field.
 
